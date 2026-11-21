@@ -9,28 +9,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #e2e8f0; color: #0f172a; padding-bottom: 90px; }
     
-    .lock-screen {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #0f172a;
-      color: white;
-      z-index: 250;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-    }
-    .lock-card {
-      background: #ffffff;
-      color: #0f172a;
-      width: 100%;
-      max-width: 380px;
-      border-radius: 16px;
-      padding: 24px 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-      text-align: center;
-    }
+    .lock-screen { display: none; position: fixed; inset: 0; background: #0f172a; color: white; z-index: 250; flex-direction: column; justify-content: center; align-items: center; padding: 24px; }
+    .lock-card { background: #ffffff; color: #0f172a; width: 100%; max-width: 380px; border-radius: 16px; padding: 24px 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); text-align: center; }
     .lock-icon { font-size: 2.6rem; margin-bottom: 8px; }
     .lock-card h3 { font-size: 1.15rem; margin-bottom: 6px; color: #1e293b; }
     .lock-card p { font-size: 0.8rem; color: #64748b; margin-bottom: 16px; line-height: 1.4; }
@@ -78,15 +58,16 @@
     .desc { font-size: 0.92rem; font-weight: 600; line-height: 1.45; color: #0f172a; margin-bottom: 10px; }
     .meta { font-size: 0.78rem; color: #334155; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .btn-edit-assign { background: #e0f2fe; color: #0284c7; border: 1px solid #7dd3fc; border-radius: 6px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer; margin-left: 4px; }
+    .btn-edit-comment { background: #fff7ed; color: #c2410c; border: 1px solid #fdba74; border-radius: 6px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
     
-    .date-log { background: rgba(255,255,255,0.75); border: 1px dashed rgba(0,0,0,0.2); border-radius: 6px; padding: 6px 10px; font-size: 0.73rem; color: #1e293b; margin-bottom: 10px; line-height: 1.5; }
+    .date-log { background: rgba(255,255,255,0.75); border: 1px dashed rgba(0,0,0,0.2); border-radius: 6px; padding: 6px 10px; font-size: 0.73rem; color: #1e293b; margin-bottom: 8px; line-height: 1.5; }
+    .comment-row { font-size: 0.76rem; margin-bottom: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
     
     .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 10px; }
     .btn-act { padding: 9px 4px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
     .btn-prog { background: #ffffff; color: #b45309; border: 1px solid #f59e0b; }
     .btn-hold { background: #ffffff; color: #7e22ce; border: 1px solid #a855f7; }
     .btn-done { background: #ffffff; color: #15803d; border: 1px solid #22c55e; }
-    
     .btn-act:disabled { background: rgba(255,255,255,0.45); color: #94a3b8; border-color: #cbd5e1; cursor: not-allowed; box-shadow: none; opacity: 0.55; }
     
     .fab { position: fixed; bottom: 22px; right: 22px; width: 56px; height: 56px; border-radius: 50%; background: #0284c7; color: white; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 12px rgba(2,132,199,0.5); cursor: pointer; z-index: 150; }
@@ -111,7 +92,6 @@
 </head>
 <body>
 
-  <!-- 🔒 FULL SCREEN LOCK FOR UNAUTHORIZED USERS -->
   <div class="lock-screen" id="lock-screen">
     <div class="lock-card">
       <div class="lock-icon">🔒</div>
@@ -146,7 +126,6 @@
     </div>
   </div>
 
-  <!-- ✅ MAIN APP -->
   <div id="main-app" style="display: none;">
     <div class="header">
       <div class="header-top">
@@ -187,7 +166,6 @@
     </div>
 
     <div class="task-list" id="task-container"></div>
-
     <div class="fab" id="add-fab" onclick="openModal()">+</div>
   </div>
 
@@ -271,11 +249,29 @@
     </div>
   </div>
 
+  <!-- Edit Comments Modal (Only for To Do / Hold / In Progress) -->
+  <div class="modal" id="comment-modal">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>💬 Edit Comments</h3>
+        <span style="font-size:1.4rem; cursor:pointer; padding:4px;" onclick="closeCommentModal()">✕</span>
+      </div>
+      <form onsubmit="submitCommentUpdate(event)">
+        <input type="hidden" id="edit-comment-row">
+        <div class="form-group">
+          <label>Comments / Notes</label>
+          <textarea id="edit-comment-input" rows="3" placeholder="Write comments or notes..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Update Comment</button>
+      </form>
+    </div>
+  </div>
+
   <div class="loading-overlay" id="loader">🔄 Loading...</div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyuBzd3SIWpXY8pPfOe_zs6dcEAC9c4TEJERSdNY5L1aShUEqSP1E28DYTEe4LyHB6B/exec";
-    const ADMIN_SECRET = "12787"; // 👑 আপনার অ্যাডমিন পাসওয়ার্ড
+    const ADMIN_SECRET = "12787";
     
     let allTasks = [];
     let allUsers = [];
@@ -313,9 +309,7 @@
                 document.getElementById('pending-box').style.display = 'block';
               }
               setTimeout(fetchData, 1500);
-            }).catch(() => {
-              showLoader(false);
-            });
+            }).catch(() => { showLoader(false); });
           } else {
             onError(err);
           }
@@ -373,10 +367,8 @@
         }
       }
 
-      // শুধুমাত্র Editor বা Admin হলে নতুন কাজ যোগ করার (+) বাটন দেখাবে
       document.getElementById('add-fab').style.display = isEditor ? 'flex' : 'none';
 
-      // যদি View বা Edit পারমিশন থাকে তবেই মেইন অ্যাপ দেখাবে, নাহলে লক স্ক্রিন
       if (canView) {
         document.getElementById('lock-screen').style.display = 'none';
         document.getElementById('main-app').style.display = 'block';
@@ -484,7 +476,6 @@
         else if (isHold) { cardClass = 'hold'; badgeClass = 'status-hold'; }
         else if (isCompleted) { cardClass = 'completed'; badgeClass = 'status-completed'; }
 
-        // View Only ইউজারদের জন্য সব বাটন Disable থাকবে
         const disableProg = !isEditor || isInProgress || isCompleted;
         const disableHold = !isEditor || isHold || isCompleted;
         const disableDone = !isEditor || isCompleted;
@@ -493,6 +484,20 @@
         if (t.inProgressDate) dateLogs.push(`<b>In Progress:</b> ${t.inProgressDate.replace(/\n/g, ', ')}`);
         if (t.holdDate) dateLogs.push(`<b>Hold:</b> ${t.holdDate.replace(/\n/g, ', ')}`);
         if (t.completedDate) dateLogs.push(`<b>Completed:</b> ${t.completedDate}`);
+
+        // To Do, Hold বা In Progress থাকলে Comments এডিট করা যাবে; Completed হলে অপশন থাকবে না
+        const canEditComment = (!isCompleted && isEditor);
+        let commentHtml = '';
+        if (t.comments || canEditComment) {
+          commentHtml = `<div class="comment-row">`;
+          if (t.comments) {
+            commentHtml += `<span style="color:#b91c1c; font-weight:600;">💬 ${t.comments}</span>`;
+          }
+          if (canEditComment) {
+            commentHtml += `<button class="btn-edit-comment" onclick="openCommentModal(${t.rowIndex})">${t.comments ? '✏️ Edit' : '💬 + Comment'}</button>`;
+          }
+          commentHtml += `</div>`;
+        }
 
         const safeAssign = (t.assignGroup || '').replace(/'/g, "\\'");
 
@@ -512,7 +517,7 @@
               </span>
             </div>
             ${dateLogs.length ? `<div class="date-log">📅 ${dateLogs.join('<br>📅 ')}</div>` : ''}
-            ${t.comments ? `<div style="font-size:0.75rem; color:#b91c1c; font-weight:600; margin-bottom:8px;">💬 ${t.comments}</div>` : ''}
+            ${commentHtml}
             <div class="actions">
               <button class="btn-act btn-prog" ${disableProg ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'In Progress')">▶ In Progress</button>
               <button class="btn-act btn-hold" ${disableHold ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'Hold')">⏸ Hold</button>
@@ -551,7 +556,6 @@
       }
     }
 
-    // Admin Control Functions
     function openAdminModal() {
       if (localStorage.getItem('tms_is_admin') === 'true' && myPhone === ADMIN_SECRET) {
         document.getElementById('admin-pin-input').value = ADMIN_SECRET;
@@ -564,10 +568,7 @@
 
     function unlockAdminAsEditor() {
       const pin = document.getElementById('admin-pin-input').value.trim();
-      if (pin !== ADMIN_SECRET) {
-        alert('Invalid Admin PIN!');
-        return;
-      }
+      if (pin !== ADMIN_SECRET) { alert('Invalid Admin PIN!'); return; }
       myPhone = pin;
       localStorage.setItem('tms_user_phone', pin);
       localStorage.setItem('tms_is_admin', 'true');
@@ -576,7 +577,6 @@
       fetchData();
     }
 
-    // Admin প্যানেলে প্রতিটি ইউজারের জন্য Edit / View Only / Block ৩টি বাটন দেখানো
     function renderAdminUserList() {
       const container = document.getElementById('admin-user-list');
       if (allUsers.length === 0) {
@@ -650,6 +650,29 @@
         google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).updateAssign(rowIndex, newAssign, myPhone);
       } else {
         callApi({ action: 'updateAssign', rowIndex: rowIndex, newAssign: newAssign, userPhone: myPhone }, onDataLoaded);
+      }
+    }
+
+    // Comments Edit Modal Functions
+    function openCommentModal(rowIndex) {
+      const task = allTasks.find(t => t.rowIndex === rowIndex);
+      document.getElementById('edit-comment-row').value = rowIndex;
+      document.getElementById('edit-comment-input').value = task ? (task.comments || '') : '';
+      document.getElementById('comment-modal').style.display = 'flex';
+    }
+    function closeCommentModal() { document.getElementById('comment-modal').style.display = 'none'; }
+
+    function submitCommentUpdate(e) {
+      e.preventDefault();
+      const rowIndex = parseInt(document.getElementById('edit-comment-row').value, 10);
+      const newComment = document.getElementById('edit-comment-input').value;
+      closeCommentModal();
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        showLoader(true);
+        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).updateComments(rowIndex, newComment, myPhone);
+      } else {
+        callApi({ action: 'updateComments', rowIndex: rowIndex, newComment: newComment, userPhone: myPhone }, onDataLoaded);
       }
     }
 
