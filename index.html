@@ -54,11 +54,19 @@
     .status-hold { background: #9333ea; color: #ffffff; }
     .status-completed { background: #16a34a; color: #ffffff; }
     .status-todo { background: #64748b; color: #ffffff; }
+
+    /* Priority Badges */
+    .prio-badge { font-size: 0.68rem; padding: 2px 8px; border-radius: 10px; font-weight: 700; display: inline-block; }
+    .prio-urgent { background: #dc2626; color: #ffffff; }
+    .prio-high { background: #ea580c; color: #ffffff; }
+    .prio-medium { background: #0284c7; color: #ffffff; }
+    .prio-normal { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
     
     .desc { font-size: 0.92rem; font-weight: 600; line-height: 1.45; color: #0f172a; margin-bottom: 10px; }
-    .meta { font-size: 0.78rem; color: #334155; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .meta { font-size: 0.78rem; color: #334155; margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .btn-edit-assign { background: #e0f2fe; color: #0284c7; border: 1px solid #7dd3fc; border-radius: 6px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer; margin-left: 4px; }
     .btn-edit-comment { background: #fff7ed; color: #c2410c; border: 1px solid #fdba74; border-radius: 6px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
+    .btn-edit-prio { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 6px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer; margin-left: 4px; }
     
     .date-log { background: rgba(255,255,255,0.75); border: 1px dashed rgba(0,0,0,0.2); border-radius: 6px; padding: 6px 10px; font-size: 0.73rem; color: #1e293b; margin-bottom: 8px; line-height: 1.5; }
     .comment-row { font-size: 0.76rem; margin-bottom: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
@@ -151,7 +159,7 @@
     </div>
 
     <div class="filter-bar">
-      <input type="text" id="search-input" placeholder="🔍 Search task, Sr. or name..." oninput="renderTasks()">
+      <input type="text" id="search-input" placeholder="🔍 Search task, Sr., priority or name..." oninput="renderTasks()">
       <select id="unit-filter" onchange="renderTasks()">
         <option value="">All Units</option>
       </select>
@@ -187,7 +195,7 @@
     </div>
   </div>
 
-  <!-- Add New Task Modal -->
+  <!-- Add New Task Modal (Priority shown to all Editors) -->
   <div class="modal" id="task-modal">
     <div class="modal-content">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -203,6 +211,15 @@
           <label>Unit</label>
           <input type="text" name="unit" list="unit-list" required placeholder="e.g. Adhesive, Brine, H2O2 Unit...">
           <datalist id="unit-list"></datalist>
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <select name="priority">
+            <option value="Normal" selected>Normal</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Urgent">Urgent</option>
+          </select>
         </div>
         <div class="form-group">
           <label>Status</label>
@@ -249,7 +266,7 @@
     </div>
   </div>
 
-  <!-- Edit Comments Modal (Only for To Do / Hold / In Progress) -->
+  <!-- Edit Comments Modal (To Do / Hold / In Progress) -->
   <div class="modal" id="comment-modal">
     <div class="modal-content">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -267,6 +284,29 @@
     </div>
   </div>
 
+  <!-- Edit Priority Modal (Admin Only for To Do / In Progress / Hold) -->
+  <div class="modal" id="priority-modal">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>⚡ Edit Task Priority (Admin Only)</h3>
+        <span style="font-size:1.4rem; cursor:pointer; padding:4px;" onclick="closePriorityModal()">✕</span>
+      </div>
+      <form onsubmit="submitPriorityUpdate(event)">
+        <input type="hidden" id="edit-priority-row">
+        <div class="form-group">
+          <label>Select Priority</label>
+          <select id="edit-priority-input">
+            <option value="Urgent">🔥 Urgent</option>
+            <option value="High">⬆ High</option>
+            <option value="Medium">◆ Medium</option>
+            <option value="Normal">Normal</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">Update Priority</button>
+      </form>
+    </div>
+  </div>
+
   <div class="loading-overlay" id="loader">🔄 Loading...</div>
 
   <script>
@@ -280,6 +320,7 @@
     let myName = localStorage.getItem('tms_user_name') || '';
     let canView = false;
     let isEditor = false;
+    let isAdmin = false;
 
     function normEmail(val) {
       if (!val) return "";
@@ -328,6 +369,7 @@
     function checkMyPermission() {
       canView = false;
       isEditor = false;
+      isAdmin = false;
       const pendingBox = document.getElementById('pending-box');
       const blockedBox = document.getElementById('blocked-box');
       const roleBadge = document.getElementById('role-badge');
@@ -338,6 +380,7 @@
         if (localStorage.getItem('tms_is_admin') === 'true' && myPhone === ADMIN_SECRET) {
           canView = true;
           isEditor = true;
+          isAdmin = true;
           document.getElementById('user-info-text').innerText = "👑 Admin: Arif";
           roleBadge.innerText = "Admin";
           roleBadge.className = "role-badge badge-editor";
@@ -447,9 +490,11 @@
       const container = document.getElementById('task-container');
       
       const filtered = allTasks.filter(t => {
+        const prioStr = (t.priority || 'Normal').toLowerCase();
         const matchSearch = t.desc.toLowerCase().includes(search) || 
                             t.person.toLowerCase().includes(search) || 
                             t.assignGroup.toLowerCase().includes(search) || 
+                            prioStr.includes(search) ||
                             t.sr.toString().includes(search);
         const matchUnit = !selectedUnit || t.unit === selectedUnit;
         const matchTab = (currentTab === 'All') || 
@@ -480,22 +525,28 @@
         const disableHold = !isEditor || isHold || isCompleted;
         const disableDone = !isEditor || isCompleted;
 
+        // Priority Badge Formatting
+        const prioVal = t.priority || 'Normal';
+        let prioClass = 'prio-normal';
+        let prioText = 'Normal';
+        if (prioVal === 'Urgent') { prioClass = 'prio-urgent'; prioText = '🔥 Urgent'; }
+        else if (prioVal === 'High') { prioClass = 'prio-high'; prioText = '⬆ High'; }
+        else if (prioVal === 'Medium') { prioClass = 'prio-medium'; prioText = '◆ Medium'; }
+
+        // শুধুমাত্র Admin-ই To Do, In Progress বা Hold অবস্থায় Priority এডিট করতে পারবেন
+        const canEditPrio = (isAdmin && (isTodo || isInProgress || isHold));
+
         let dateLogs = [];
         if (t.inProgressDate) dateLogs.push(`<b>In Progress:</b> ${t.inProgressDate.replace(/\n/g, ', ')}`);
         if (t.holdDate) dateLogs.push(`<b>Hold:</b> ${t.holdDate.replace(/\n/g, ', ')}`);
         if (t.completedDate) dateLogs.push(`<b>Completed:</b> ${t.completedDate}`);
 
-        // To Do, Hold বা In Progress থাকলে Comments এডিট করা যাবে; Completed হলে অপশন থাকবে না
         const canEditComment = (!isCompleted && isEditor);
         let commentHtml = '';
         if (t.comments || canEditComment) {
           commentHtml = `<div class="comment-row">`;
-          if (t.comments) {
-            commentHtml += `<span style="color:#b91c1c; font-weight:600;">💬 ${t.comments}</span>`;
-          }
-          if (canEditComment) {
-            commentHtml += `<button class="btn-edit-comment" onclick="openCommentModal(${t.rowIndex})">${t.comments ? '✏️ Edit' : '💬 + Comment'}</button>`;
-          }
+          if (t.comments) commentHtml += `<span style="color:#b91c1c; font-weight:600;">💬 ${t.comments}</span>`;
+          if (canEditComment) commentHtml += `<button class="btn-edit-comment" onclick="openCommentModal(${t.rowIndex})">${t.comments ? '✏️ Edit' : '💬 + Comment'}</button>`;
           commentHtml += `</div>`;
         }
 
@@ -514,6 +565,10 @@
               <span>
                 👷 <b>Assign:</b> ${t.assignGroup || 'Unassigned'}
                 ${(isTodo && isEditor) ? `<button class="btn-edit-assign" onclick="openAssignModal(${t.rowIndex}, '${safeAssign}')">✏️ Edit</button>` : ''}
+              </span>
+              <span>
+                ⚡ <b>Priority:</b> <span class="prio-badge ${prioClass}">${prioText}</span>
+                ${canEditPrio ? `<button class="btn-edit-prio" onclick="openPriorityModal(${t.rowIndex})">✏️ Edit</button>` : ''}
               </span>
             </div>
             ${dateLogs.length ? `<div class="date-log">📅 ${dateLogs.join('<br>📅 ')}</div>` : ''}
@@ -653,7 +708,6 @@
       }
     }
 
-    // Comments Edit Modal Functions
     function openCommentModal(rowIndex) {
       const task = allTasks.find(t => t.rowIndex === rowIndex);
       document.getElementById('edit-comment-row').value = rowIndex;
@@ -676,6 +730,31 @@
       }
     }
 
+    // Priority Edit Modal Functions (Admin Only)
+    function openPriorityModal(rowIndex) {
+      if (!isAdmin) return;
+      const task = allTasks.find(t => t.rowIndex === rowIndex);
+      document.getElementById('edit-priority-row').value = rowIndex;
+      document.getElementById('edit-priority-input').value = task ? (task.priority || 'Normal') : 'Normal';
+      document.getElementById('priority-modal').style.display = 'flex';
+    }
+    function closePriorityModal() { document.getElementById('priority-modal').style.display = 'none'; }
+
+    function submitPriorityUpdate(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const rowIndex = parseInt(document.getElementById('edit-priority-row').value, 10);
+      const newPriority = document.getElementById('edit-priority-input').value;
+      closePriorityModal();
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        showLoader(true);
+        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).updatePriority(rowIndex, newPriority, myPhone);
+      } else {
+        callApi({ action: 'updatePriority', rowIndex: rowIndex, newPriority: newPriority, userPhone: myPhone }, onDataLoaded);
+      }
+    }
+
     function openModal() { document.getElementById('task-modal').style.display = 'flex'; }
     function closeModal() { document.getElementById('task-modal').style.display = 'none'; }
 
@@ -685,6 +764,7 @@
       const data = {
         desc: form.desc.value,
         unit: form.unit.value,
+        priority: form.priority.value,
         status: form.status.value,
         person: form.person.value,
         assignGroup: form.assignGroup.value,
