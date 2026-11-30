@@ -342,19 +342,32 @@
       const qs = Object.keys(paramsObj).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(paramsObj[k])).join("&");
       fetch(API_URL + "?" + qs)
         .then(res => res.json())
-        .then(callback)
         .catch(err => {
           if (paramsObj.action !== 'api') {
-            fetch(API_URL + "?" + qs, { mode: 'no-cors' }).then(() => {
+            return fetch(API_URL + "?" + qs, { mode: 'no-cors' }).then(() => {
               if (paramsObj.action === 'requestAccess') {
                 document.getElementById('pending-box').style.display = 'block';
               }
-              setTimeout(fetchData, 1500);
-            }).catch(() => { showLoader(false); });
+              return null;
+            });
           } else {
-            onError(err);
+            throw err;
           }
-        });
+        })
+        .then(data => {
+          if (data === null) {
+            setTimeout(fetchData, 1500);
+          } else if (data && data.error) {
+            showLoader(false);
+            alert('Error: ' + data.error);
+          } else if (data && data.tasks) {
+            callback(data);
+          } else {
+            showLoader(false);
+            alert('Apps Script-এ New Version Deploy করা হয়নি!');
+          }
+        })
+        .catch(onError);
     }
 
     function fetchData() {
@@ -525,7 +538,6 @@
         const disableHold = !isEditor || isHold || isCompleted;
         const disableDone = !isEditor || isCompleted;
 
-        // Priority Badge Formatting
         const prioVal = t.priority || 'Normal';
         let prioClass = 'prio-normal';
         let prioText = 'Normal';
@@ -533,7 +545,6 @@
         else if (prioVal === 'High') { prioClass = 'prio-high'; prioText = '⬆ High'; }
         else if (prioVal === 'Medium') { prioClass = 'prio-medium'; prioText = '◆ Medium'; }
 
-        // শুধুমাত্র Admin-ই To Do, In Progress বা Hold অবস্থায় Priority এডিট করতে পারবেন
         const canEditPrio = (isAdmin && (isTodo || isInProgress || isHold));
 
         let dateLogs = [];
@@ -730,7 +741,6 @@
       }
     }
 
-    // Priority Edit Modal Functions (Admin Only)
     function openPriorityModal(rowIndex) {
       if (!isAdmin) return;
       const task = allTasks.find(t => t.rowIndex === rowIndex);
