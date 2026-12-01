@@ -3,50 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#090d16">
+  <meta name="theme-color" content="#0b0f19">
   <title>Task Management System by Arif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #e8eef5;
-      --ink-dark: #090d16;
+      --bg-canvas: #eef2f6;
+      --obsidian: #0b0f19;
       --slate-900: #0f172a;
-      --slate-800: #1e293b;
-      --slate-600: #475569;
+      --slate-700: #334155;
       --slate-500: #64748b;
-      --primary: #0284c7;
-      --shadow-card: 0 6px 18px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.05);
+      --accent: #0284c7;
+      --accent-glow: rgba(14, 165, 233, 0.32);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .num, .sr-pill, .badge {
-      font-family: 'Outfit', 'Inter', sans-serif;
+    h1, h2, h3, .kpi-num {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
     }
 
     body {
-      background: var(--bg-page);
-      color: var(--ink-dark);
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+      color: var(--slate-900);
       padding-bottom: 105px;
       min-height: 100vh;
     }
 
-    /* 🔒 Premium High-Contrast Lock Screen */
+    /* 🔒 Executive Lock Screen */
     .lock-screen {
       display: none;
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at top right, #1d4ed8 0%, #0f172a 50%, #050811 100%);
-      color: white;
+      background: radial-gradient(circle at 15% 15%, #1e3a8a 0%, #0b0f19 48%, #030712 100%);
+      color: #ffffff;
       z-index: 250;
       flex-direction: column;
       justify-content: center;
@@ -55,312 +60,427 @@
     }
     .lock-card {
       background: #ffffff;
-      color: var(--ink-dark);
+      color: var(--slate-900);
       width: 100%;
       max-width: 400px;
-      border-radius: 24px;
-      padding: 32px 24px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      border-radius: 26px;
+      padding: 32px 24px 26px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      animation: fadeUp 0.35s ease;
+      animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .lock-icon {
-      width: 66px; height: 66px; margin: 0 auto 14px;
-      background: linear-gradient(135deg, #0284c7, #1d4ed8);
-      border-radius: 18px;
+    .lock-emblem {
+      width: 64px; height: 64px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      border-radius: 20px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 2rem;
-      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.35);
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
     }
-    .lock-card h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; color: var(--ink-dark); letter-spacing: -0.02em; }
-    .lock-card p { font-size: 0.84rem; color: var(--slate-600); margin-bottom: 20px; line-height: 1.5; font-weight: 500; }
-    .pending-box { display: none; background: #fef9c3; border: 1.5px solid #eab308; color: #713f12; padding: 14px; border-radius: 14px; font-size: 0.84rem; font-weight: 700; margin-bottom: 18px; line-height: 1.5; }
-    .blocked-box { display: none; background: #fee2e2; border: 1.5px solid #ef4444; color: #991b1b; padding: 14px; border-radius: 14px; font-size: 0.84rem; font-weight: 700; margin-bottom: 18px; }
+    .lock-card h3 { font-size: 1.38rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--obsidian); }
+    .lock-card p { font-size: 0.83rem; color: var(--slate-500); margin-bottom: 22px; line-height: 1.5; font-weight: 500; }
+    .pending-box { display: none; background: #fef9c3; border: 1.5px solid #eab308; color: #713f12; padding: 14px; border-radius: 14px; font-size: 0.83rem; font-weight: 700; margin-bottom: 18px; line-height: 1.5; }
+    .blocked-box { display: none; background: #fee2e2; border: 1.5px solid #ef4444; color: #991b1b; padding: 14px; border-radius: 14px; font-size: 0.83rem; font-weight: 700; margin-bottom: 18px; }
 
-    /* 🏭 Executive High-Visibility Header */
+    /* 🏭 Obsidian Command Header */
     .header {
-      background: linear-gradient(135deg, #090d16 0%, #172554 55%, #0f172a 100%);
-      color: white;
-      padding: 15px 16px 18px;
+      background: linear-gradient(145deg, #0b0f19 0%, #111827 55%, #0f172a 100%);
+      color: #ffffff;
+      padding: 14px 16px 16px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 8px 24px rgba(9, 13, 22, 0.3);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 30px rgba(11, 15, 25, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .header-inner { max-width: 1020px; margin: 0 auto; }
+    .header-inner { max-width: 1040px; margin: 0 auto; }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand-title { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 36px; height: 36px; border-radius: 11px;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
       background: linear-gradient(135deg, #38bdf8, #0284c7);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.15rem; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
-    }
-    .header h2 { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; color: #ffffff; }
-    .header-btns { display: flex; gap: 8px; align-items: center; }
-    .top-btn {
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.76rem;
-      cursor: pointer;
-      font-weight: 700;
       color: #ffffff;
-      transition: transform 0.15s ease, background 0.15s ease;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+      flex-shrink: 0;
     }
-    .top-btn:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.28); }
+    .brand-text h2 { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-sub { font-size: 0.68rem; color: #94a3b8; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-top: 2px; }
 
-    .role-bar {
-      margin-top: 11px;
-      padding: 8px 12px;
+    .header-actions { display: flex; gap: 7px; align-items: center; }
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      padding: 7px 11px;
       border-radius: 11px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .hdr-btn:active { transform: scale(0.94); background: rgba(255, 255, 255, 0.22); }
+
+    .role-strip {
+      margin-top: 11px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f8fafc;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #e2e8f0;
     }
-    .role-badge { padding: 3px 11px; border-radius: 20px; font-weight: 800; font-size: 0.7rem; color: white; letter-spacing: 0.02em; }
-    .badge-editor { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 2px 8px rgba(34, 197, 94, 0.4); }
+    .role-badge {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .badge-editor { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 2px 8px rgba(34, 197, 94, 0.35); }
     .badge-viewer { background: linear-gradient(135deg, #38bdf8, #0284c7); }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
-    .stat-card {
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 13px;
-      padding: 9px 4px;
+    /* Interactive KPI Bento Strip */
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 11px; }
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      padding: 9px 4px 8px;
       text-align: center;
+      cursor: pointer;
       position: relative;
       overflow: hidden;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
-    .stat-card::after { content: ''; position: absolute; bottom: 0; left: 15%; right: 15%; height: 3px; border-radius: 3px; background: #94a3b8; }
-    .stat-card.st-total::after { background: #38bdf8; }
-    .stat-card.st-prog::after { background: #fde047; }
-    .stat-card.st-hold::after { background: #d8b4fe; }
-    .stat-card.st-done::after { background: #4ade80; }
-    .stat-card.st-todo::after { background: #e2e8f0; }
-    .stat-card .num { font-size: 1.22rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
-    .stat-card .label { font-size: 0.66rem; color: #e2e8f0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+    .kpi-card:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.16); }
+    .kpi-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: #38bdf8;
+    }
+    .kpi-card.k-prog::before { background: #facc15; }
+    .kpi-card.k-hold::before { background: #c084fc; }
+    .kpi-card.k-done::before { background: #4ade80; }
+    .kpi-card.k-todo::before { background: #cbd5e1; }
+    .kpi-num { font-size: 1.25rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .kpi-lbl { font-size: 0.63rem; color: #cbd5e1; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
 
-    /* 🔍 Crisp Search & Status Tabs */
-    .controls-wrap { background: #ffffff; border-bottom: 1.5px solid #cbd5e1; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); }
-    .filter-bar { padding: 12px 14px 8px; display: flex; gap: 9px; max-width: 1020px; margin: 0 auto; }
-    .filter-bar input, .filter-bar select {
+    /* 🔍 Floating Filter & Tabs Bar */
+    .controls-dock {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .filter-row {
+      max-width: 1040px; margin: 0 auto;
+      padding: 12px 14px 8px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 9px;
+    }
+    .search-box { position: relative; }
+    .search-icon {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--slate-500); pointer-events: none; display: flex;
+    }
+    .filter-row input {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px 10px 36px;
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      outline: none;
       background: #f8fafc;
-      color: var(--ink-dark);
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      color: var(--slate-900);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
-    .filter-bar input::placeholder { color: #64748b; font-weight: 500; }
-    .filter-bar input:focus, .filter-bar select:focus {
-      border-color: var(--primary);
+    .filter-row select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #f8fafc;
+      color: var(--slate-900);
+      outline: none;
+    }
+    .filter-row input:focus, .filter-row select:focus {
+      border-color: var(--accent);
       background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
     }
 
-    .status-tabs { display: flex; gap: 8px; padding: 8px 14px 13px; overflow-x: auto; max-width: 1020px; margin: 0 auto; scrollbar-width: none; }
+    .status-tabs {
+      max-width: 1040px; margin: 0 auto;
+      display: flex; gap: 8px;
+      padding: 6px 14px 13px;
+      overflow-x: auto; scrollbar-width: none;
+    }
     .status-tabs::-webkit-scrollbar { display: none; }
     .tab {
-      padding: 8px 15px;
-      border-radius: 22px;
-      font-size: 0.78rem;
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 0.76rem;
       font-weight: 700;
       background: #f1f5f9;
-      color: #334155;
+      color: var(--slate-700);
       white-space: nowrap;
       cursor: pointer;
       border: 1.5px solid #cbd5e1;
-      transition: all 0.18s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.16s ease;
     }
+    .tab .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .tab.active {
-      background: var(--ink-dark);
+      background: var(--obsidian);
       color: #ffffff;
-      border-color: var(--ink-dark);
-      box-shadow: 0 4px 12px rgba(9, 13, 22, 0.25);
+      border-color: var(--obsidian);
+      box-shadow: 0 4px 12px rgba(11, 15, 25, 0.25);
     }
 
-    /* 📋 High-Visibility Task Grid & Cards */
-    .task-list { padding: 16px 14px; display: grid; grid-template-columns: 1fr; gap: 15px; max-width: 1020px; margin: 0 auto; }
-    @media (min-width: 720px) {
-      .task-list { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    /* 📋 Executive Bento Cards */
+    .task-list {
+      max-width: 1040px; margin: 0 auto;
+      padding: 16px 14px;
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+    }
+    @media (min-width: 740px) {
+      .task-list { grid-template-columns: repeat(2, 1fr); }
     }
 
     .card {
       background: #ffffff;
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 16px;
-      box-shadow: var(--shadow-card);
       border: 1.5px solid #cbd5e1;
-      border-left: 7px solid #475569;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
+      overflow: hidden;
     }
-    /* In Progress = Vivid Soft Yellow */
-    .card.in-progress {
-      background: linear-gradient(145deg, #fefce8 0%, #fef08a 100%);
-      border-color: #eab308;
-      border-left: 7px solid #b45309;
-    }
-    /* Hold = Vivid Soft Purple */
-    .card.hold {
-      background: linear-gradient(145deg, #faf5ff 0%, #e9d5ff 100%);
-      border-color: #c084fc;
-      border-left: 7px solid #7e22ce;
-    }
-    /* Completed = Vivid Soft Green */
-    .card.completed {
-      background: linear-gradient(145deg, #f0fdf4 0%, #bbf7d0 100%);
-      border-color: #4ade80;
-      border-left: 7px solid #15803d;
+    .card::before {
+      content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 6px;
+      background: #475569;
     }
 
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; gap: 6px; }
-    .sr-pill {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #ffffff;
-      background: var(--slate-900);
-      padding: 4px 10px;
-      border-radius: 8px;
-      letter-spacing: 0.02em;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.2);
+    /* Distinct Visible Status Card Surfaces */
+    .card.in-progress {
+      background: linear-gradient(155deg, #fefce8 0%, #fef08a 100%);
+      border-color: #eab308;
     }
-    .badge { font-size: 0.73rem; padding: 4px 11px; border-radius: 20px; font-weight: 800; letter-spacing: 0.02em; }
-    .badge-unit {
+    .card.in-progress::before { background: #d97706; }
+
+    .card.hold {
+      background: linear-gradient(155deg, #faf5ff 0%, #e9d5ff 100%);
+      border-color: #c084fc;
+    }
+    .card.hold::before { background: #7e22ce; }
+
+    .card.completed {
+      background: linear-gradient(155deg, #f0fdf4 0%, #bbf7d0 100%);
+      border-color: #4ade80;
+    }
+    .card.completed::before { background: #15803d; }
+
+    .card-inner { padding-left: 4px; }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+    .card-id-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .sr-tag {
+      background: var(--obsidian);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9px;
+      box-shadow: 0 2px 6px rgba(11, 15, 25, 0.22);
+    }
+    .unit-tag {
       background: #ffffff;
       color: #0369a1;
       border: 1.5px solid #7dd3fc;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 9px;
     }
 
-    .status-in-progress { background: #d97706; color: #ffffff; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35); }
-    .status-hold { background: #7e22ce; color: #ffffff; box-shadow: 0 2px 6px rgba(126, 34, 206, 0.35); }
-    .status-completed { background: #15803d; color: #ffffff; box-shadow: 0 2px 6px rgba(21, 128, 61, 0.35); }
-    .status-todo { background: #475569; color: #ffffff; }
+    .status-pill {
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: inline-flex; align-items: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .st-prog { background: #b45309; color: #ffffff; }
+    .st-hold { background: #7e22ce; color: #ffffff; }
+    .st-done { background: #15803d; color: #ffffff; }
+    .st-todo { background: #475569; color: #ffffff; }
 
-    /* Priority Badges */
-    .prio-badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 7px; font-weight: 800; display: inline-block; letter-spacing: 0.02em; }
-    .prio-urgent { background: #dc2626; color: #ffffff; box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35); }
-    .prio-high { background: #ea580c; color: #ffffff; }
-    .prio-medium { background: #0284c7; color: #ffffff; }
-    .prio-normal { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
-
-    .desc {
-      font-size: 0.97rem;
+    .task-title {
+      font-size: 0.98rem;
       font-weight: 700;
-      line-height: 1.52;
-      color: var(--ink-dark);
-      margin-bottom: 12px;
+      line-height: 1.5;
+      color: var(--obsidian);
+      margin-bottom: 13px;
       letter-spacing: -0.01em;
     }
 
-    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 11px; }
-    .meta-chip {
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.16);
-      border-radius: 10px;
-      padding: 5px 10px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--ink-dark);
-      display: inline-flex;
+    /* 2-Column Structured Info Bento Grid inside Card */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .info-cell {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.13);
+      border-radius: 12px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+    }
+    .info-cell.full { grid-column: 1 / -1; }
+    .info-lbl {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+    }
+    .info-val {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--obsidian);
+      display: flex;
       align-items: center;
-      gap: 5px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .btn-mini {
-      border-radius: 6px;
-      padding: 3px 8px;
+    .prio-pill {
       font-size: 0.7rem;
       font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.1s;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-flex; align-items: center; gap: 4px;
     }
-    .btn-mini:active { transform: scale(0.92); }
-    .btn-edit-assign { background: #e0f2fe; color: #0369a1; border: 1px solid #38bdf8; }
-    .btn-edit-comment { background: #ffedd5; color: #c2410c; border: 1px solid #fb923c; }
-    .btn-edit-prio { background: #fee2e2; color: #b91c1c; border: 1px solid #f87171; }
+    .prio-urgent { background: #dc2626; color: #ffffff; box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3); }
+    .prio-high { background: #ea580c; color: #ffffff; }
+    .prio-medium { background: #0284c7; color: #ffffff; }
+    .prio-normal { background: #e2e8f0; color: #334155; }
 
-    .date-log {
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.15);
-      border-left: 3.5px solid #64748b;
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.75rem;
+    .edit-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0369a1;
+      border-radius: 7px;
+      padding: 2px 7px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .edit-chip:active { transform: scale(0.92); background: #e0f2fe; }
+    .edit-chip.warn { color: #b91c1c; background: #fef2f2; border-color: #fca5a5; }
+    .edit-chip.note { color: #c2410c; background: #fff7ed; border-color: #fdba74; }
+
+    .date-strip {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-left: 3.5px solid #475569;
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 0.72rem;
       font-weight: 600;
       color: #1e293b;
       margin-bottom: 10px;
       line-height: 1.6;
     }
 
-    .comment-row {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.77rem;
+    .comment-box {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(220, 38, 38, 0.22);
+      border-left: 3.5px solid #ef4444;
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 8px;
-      border: 1px solid rgba(185, 28, 28, 0.2);
-      border-left: 3.5px solid #ef4444;
     }
 
-    /* High-Visibility Action Buttons */
-    .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; border-top: 1.5px solid rgba(15, 23, 42, 0.1); padding-top: 12px; margin-top: auto; }
-    .btn-act {
+    /* Action Footer */
+    .card-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 12px;
+      padding-left: 4px;
+      border-top: 1.5px solid rgba(15, 23, 42, 0.1);
+      margin-top: auto;
+    }
+    .act-btn {
       padding: 10px 4px;
       border-radius: 11px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
+      background: #ffffff;
       box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease;
     }
-    .btn-act:active:not(:disabled) { transform: scale(0.96); }
-    .btn-prog { background: #ffffff; color: #b45309; border: 2px solid #f59e0b; }
-    .btn-hold { background: #ffffff; color: #6b21a8; border: 2px solid #9333ea; }
-    .btn-done { background: #ffffff; color: #15803d; border: 2px solid #22c55e; }
-    .btn-act:disabled {
-      background: rgba(255, 255, 255, 0.45);
+    .act-btn:active:not(:disabled) { transform: scale(0.95); }
+    .act-prog { color: #b45309; border: 2px solid #f59e0b; }
+    .act-hold { color: #6b21a8; border: 2px solid #9333ea; }
+    .act-done { color: #15803d; border: 2px solid #22c55e; }
+    .act-btn:disabled {
+      background: rgba(255, 255, 255, 0.48);
       color: #64748b;
       border: 1.5px dashed #94a3b8;
       cursor: not-allowed;
       box-shadow: none;
-      opacity: 0.5;
+      opacity: 0.52;
     }
 
     /* Floating Action Button (+) */
     .fab {
-      position: fixed; bottom: 24px; right: 24px;
-      width: 60px; height: 60px; border-radius: 18px;
-      background: linear-gradient(135deg, #0284c7, #1d4ed8);
-      color: white;
+      position: fixed; bottom: 24px; right: 22px;
+      width: 60px; height: 60px; border-radius: 20px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #ffffff;
       display: flex; align-items: center; justify-content: center;
-      font-size: 32px; font-weight: 500;
-      box-shadow: 0 10px 26px rgba(29, 78, 216, 0.48);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.48);
+      border: 2px solid rgba(255, 255, 255, 0.3);
       cursor: pointer; z-index: 150;
-      border: 2px solid rgba(255, 255, 255, 0.25);
       transition: transform 0.15s ease;
     }
     .fab:active { transform: scale(0.92); }
@@ -368,7 +488,7 @@
     /* 📱 Bottom Sheet Modals */
     .modal {
       display: none; position: fixed; inset: 0;
-      background: rgba(9, 13, 22, 0.7);
+      background: rgba(11, 15, 25, 0.72);
       backdrop-filter: blur(5px);
       z-index: 300;
       align-items: flex-end; justify-content: center;
@@ -376,69 +496,69 @@
     .modal-content {
       background: #ffffff;
       width: 100%; max-width: 520px;
-      border-radius: 24px 24px 0 0;
-      padding: 14px 20px 24px;
+      border-radius: 26px 26px 0 0;
+      padding: 14px 22px 26px;
       max-height: 88vh; overflow-y: auto;
-      box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.3);
-      animation: slideUp 0.25s ease;
+      box-shadow: 0 -15px 40px rgba(0, 0, 0, 0.32);
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     @media (min-width: 600px) {
       .modal { align-items: center; padding: 20px; }
-      .modal-content { border-radius: 24px; }
+      .modal-content { border-radius: 26px; }
     }
-    .sheet-handle { width: 44px; height: 5px; background: #cbd5e1; border-radius: 4px; margin: 0 auto 14px; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .modal-header h3 { font-size: 1.12rem; font-weight: 800; color: var(--ink-dark); }
-    .modal-close {
-      width: 32px; height: 32px; border-radius: 50%; background: #f1f5f9;
+    .sheet-bar { width: 44px; height: 5px; background: #cbd5e1; border-radius: 4px; margin: 0 auto 16px; }
+    .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-hdr h3 { font-size: 1.15rem; font-weight: 700; color: var(--obsidian); }
+    .modal-x {
+      width: 32px; height: 32px; border-radius: 10px; background: #f1f5f9;
+      border: 1px solid #cbd5e1; color: var(--slate-700);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1rem; cursor: pointer; color: var(--slate-800); font-weight: 800;
-      border: 1px solid #cbd5e1;
+      font-weight: 800; cursor: pointer;
     }
 
     .form-group { margin-bottom: 14px; text-align: left; }
-    .form-group label { display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .form-group label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--slate-700); margin-bottom: 5px; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 12px;
-      font-size: 0.92rem; font-weight: 500; color: var(--ink-dark); background: #f8fafc; outline: none;
+      font-size: 0.91rem; font-weight: 600; color: var(--obsidian); background: #f8fafc; outline: none;
       transition: border-color 0.2s, background 0.2s;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--primary); background: #ffffff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+      border-color: var(--accent); background: #ffffff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
     }
 
     .btn-submit {
       width: 100%; padding: 13px;
-      background: linear-gradient(135deg, #0284c7, #1d4ed8);
-      color: white; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #ffffff; border: none; border-radius: 13px;
       font-size: 0.96rem; font-weight: 700; margin-top: 8px; cursor: pointer;
-      box-shadow: 0 5px 15px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
       transition: transform 0.12s ease;
     }
     .btn-submit:active { transform: scale(0.98); }
 
     .chip-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .chip { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 20px; padding: 6px 13px; font-size: 0.76rem; font-weight: 700; color: #1e293b; cursor: pointer; }
-    .chip:active { background: var(--primary); color: white; border-color: var(--primary); }
+    .chip { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 20px; padding: 6px 13px; font-size: 0.76rem; font-weight: 700; color: var(--slate-700); cursor: pointer; }
+    .chip:active { background: var(--accent); color: white; border-color: var(--accent); }
 
     .user-row { display: flex; flex-direction: column; gap: 9px; padding: 13px; border: 1.5px solid #cbd5e1; border-radius: 14px; margin-bottom: 10px; background: #f8fafc; }
     .role-btn-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-    .btn-sm { padding: 8px 6px; border-radius: 8px; font-size: 0.73rem; font-weight: 800; cursor: pointer; text-align: center; border: 1px solid transparent; }
-    .btn-sm:disabled { opacity: 1; cursor: default; box-shadow: inset 0 0 0 2px #090d16; }
+    .btn-sm { padding: 8px 6px; border-radius: 9px; font-size: 0.73rem; font-weight: 800; cursor: pointer; text-align: center; border: 1px solid transparent; }
+    .btn-sm:disabled { opacity: 1; cursor: default; box-shadow: inset 0 0 0 2px var(--obsidian); }
 
-    /* 🔄 Premium Animated Loader */
+    /* 🔄 Animated Loader */
     .loading-overlay {
       display: none; position: fixed; inset: 0;
-      background: rgba(9, 13, 22, 0.78);
+      background: rgba(11, 15, 25, 0.8);
       backdrop-filter: blur(5px);
       color: white; z-index: 400;
       flex-direction: column; gap: 14px;
       justify-content: center; align-items: center;
-      font-weight: 700; font-size: 0.95rem;
+      font-weight: 700; font-size: 0.94rem;
     }
     .spinner {
       width: 42px; height: 42px;
-      border: 4px solid rgba(255, 255, 255, 0.25);
+      border: 4px solid rgba(255, 255, 255, 0.2);
       border-top-color: #38bdf8;
       border-radius: 50%;
       animation: spin 0.75s linear infinite;
@@ -454,14 +574,16 @@
   <!-- 🔒 Lock Screen -->
   <div class="lock-screen" id="lock-screen">
     <div class="lock-card">
-      <div class="lock-icon">🔐</div>
+      <div class="lock-emblem">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      </div>
       <h3>Task Management System</h3>
-      <p>Restricted Workspace. Sign in with an Admin-approved email address to view or update plant tasks.</p>
+      <p>Restricted Workspace. Sign in with an Admin-approved email address to access live plant tasks.</p>
 
       <div class="pending-box" id="pending-box">
         ✅ Request Sent Successfully!<br>
         ⏳ Waiting for Admin approval.<br>
-        <button type="button" onclick="fetchData()" style="margin-top:10px; padding:8px 16px; background:#ca8a04; color:white; border:none; border-radius:8px; font-weight:700; cursor:pointer;">🔄 Check Approval Status</button>
+        <button type="button" onclick="fetchData()" style="margin-top:10px; padding:8px 16px; background:#ca8a04; color:white; border:none; border-radius:9px; font-weight:700; cursor:pointer;">🔄 Check Approval Status</button>
       </div>
 
       <div class="blocked-box" id="blocked-box">
@@ -477,7 +599,7 @@
           <label>Email Address</label>
           <input type="email" id="req-phone" required placeholder="e.g. example@gmail.com">
         </div>
-        <button type="submit" class="btn-submit">🔑 Request Access / Login</button>
+        <button type="submit" class="btn-submit">Request Access / Login</button>
       </form>
 
       <div style="margin-top: 18px; border-top: 1.5px solid #e2e8f0; padding-top: 14px;">
@@ -491,65 +613,99 @@
     <div class="header">
       <div class="header-inner">
         <div class="header-top">
-          <div class="brand-title">
-            <div class="brand-logo">🏭</div>
-            <h2>Task Management System</h2>
+          <div class="brand">
+            <div class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            </div>
+            <div class="brand-text">
+              <h2>Task Management</h2>
+              <div class="brand-sub">Command Center • SCCL</div>
+            </div>
           </div>
-          <div class="header-btns">
-            <span class="top-btn" onclick="openAdminModal()">👑 Admin</span>
-            <span class="top-btn" onclick="fetchData()">🔄 Refresh</span>
+          <div class="header-actions">
+            <button class="hdr-btn" onclick="openAdminModal()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Admin
+            </button>
+            <button class="hdr-btn" onclick="fetchData()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              Refresh
+            </button>
           </div>
         </div>
 
-        <div class="role-bar">
+        <div class="role-strip">
           <div id="user-info-text">👤 Authorized User</div>
           <span id="role-badge" class="role-badge badge-editor">Approved</span>
         </div>
 
-        <div class="stats-grid">
-          <div class="stat-card st-total"><div class="num" id="cnt-total" style="color:#ffffff;">0</div><div class="label">Total</div></div>
-          <div class="stat-card st-prog"><div class="num" id="cnt-prog" style="color:#fde047;">0</div><div class="label">Prog</div></div>
-          <div class="stat-card st-hold"><div class="num" id="cnt-hold" style="color:#e9d5ff;">0</div><div class="label">Hold</div></div>
-          <div class="stat-card st-done"><div class="num" id="cnt-done" style="color:#86efac;">0</div><div class="label">Done</div></div>
-          <div class="stat-card st-todo"><div class="num" id="cnt-pending" style="color:#f1f5f9;">0</div><div class="label">To-Do</div></div>
+        <div class="kpi-grid">
+          <div class="kpi-card" onclick="quickTab('All')">
+            <div class="kpi-num" id="cnt-total" style="color:#ffffff;">0</div>
+            <div class="kpi-lbl">Total</div>
+          </div>
+          <div class="kpi-card k-prog" onclick="quickTab('In Progress')">
+            <div class="kpi-num" id="cnt-prog" style="color:#fde047;">0</div>
+            <div class="kpi-lbl">Prog</div>
+          </div>
+          <div class="kpi-card k-hold" onclick="quickTab('Hold')">
+            <div class="kpi-num" id="cnt-hold" style="color:#e9d5ff;">0</div>
+            <div class="kpi-lbl">Hold</div>
+          </div>
+          <div class="kpi-card k-done" onclick="quickTab('Completed')">
+            <div class="kpi-num" id="cnt-done" style="color:#86efac;">0</div>
+            <div class="kpi-lbl">Done</div>
+          </div>
+          <div class="kpi-card k-todo" onclick="quickTab('To Do')">
+            <div class="kpi-num" id="cnt-pending" style="color:#f1f5f9;">0</div>
+            <div class="kpi-lbl">To-Do</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="controls-wrap">
-      <div class="filter-bar">
-        <input type="text" id="search-input" placeholder="🔍 Search task, #Sr., priority or name..." oninput="renderTasks()">
+    <div class="controls-dock">
+      <div class="filter-row">
+        <div class="search-box">
+          <span class="search-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <input type="text" id="search-input" placeholder="Search task, #Sr., priority..." oninput="renderTasks()">
+        </div>
         <select id="unit-filter" onchange="renderTasks()">
           <option value="">All Units</option>
         </select>
       </div>
 
       <div class="status-tabs">
-        <div class="tab active" onclick="setTab('All', this)">All Tasks</div>
-        <div class="tab" onclick="setTab('In Progress', this)">🟨 In Progress</div>
-        <div class="tab" onclick="setTab('Hold', this)">🟪 Hold</div>
-        <div class="tab" onclick="setTab('To Do', this)">⬜ To Do</div>
-        <div class="tab" onclick="setTab('Completed', this)">🟩 Completed</div>
+        <div class="tab active" data-tab="All" onclick="setTab('All', this)">All Tasks</div>
+        <div class="tab" data-tab="In Progress" onclick="setTab('In Progress', this)"><span class="dot" style="background:#eab308;"></span>In Progress</div>
+        <div class="tab" data-tab="Hold" onclick="setTab('Hold', this)"><span class="dot" style="background:#9333ea;"></span>Hold</div>
+        <div class="tab" data-tab="To Do" onclick="setTab('To Do', this)"><span class="dot" style="background:#64748b;"></span>To Do</div>
+        <div class="tab" data-tab="Completed" onclick="setTab('Completed', this)"><span class="dot" style="background:#16a34a;"></span>Completed</div>
       </div>
     </div>
 
     <div class="task-list" id="task-container"></div>
-    <div class="fab" id="add-fab" onclick="openModal()">+</div>
+
+    <div class="fab" id="add-fab" onclick="openModal()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    </div>
   </div>
 
   <!-- Admin Approval Modal -->
   <div class="modal" id="admin-modal" onclick="if(event.target===this)closeAdminModal()">
     <div class="modal-content">
-      <div class="sheet-handle"></div>
-      <div class="modal-header">
+      <div class="sheet-bar"></div>
+      <div class="modal-hdr">
         <h3>👑 Admin Permission Control</h3>
-        <span class="modal-close" onclick="closeAdminModal()">✕</span>
+        <span class="modal-x" onclick="closeAdminModal()">✕</span>
       </div>
       <div class="form-group" id="admin-pin-box">
         <label>Enter Admin PIN</label>
         <div style="display:flex; gap:8px;">
           <input type="password" id="admin-pin-input" placeholder="Enter Admin PIN">
-          <button type="button" class="btn-submit" style="margin-top:0; width:auto; padding:0 18px;" onclick="unlockAdminAsEditor()">Unlock</button>
+          <button type="button" class="btn-submit" style="margin-top:0; width:auto; padding:0 20px;" onclick="unlockAdminAsEditor()">Unlock</button>
         </div>
       </div>
       <div id="admin-user-list" style="margin-top:14px; display:none;"></div>
@@ -559,10 +715,10 @@
   <!-- Add New Task Modal -->
   <div class="modal" id="task-modal" onclick="if(event.target===this)closeModal()">
     <div class="modal-content">
-      <div class="sheet-handle"></div>
-      <div class="modal-header">
+      <div class="sheet-bar"></div>
+      <div class="modal-hdr">
         <h3>➕ Add New Task</h3>
-        <span class="modal-close" onclick="closeModal()">✕</span>
+        <span class="modal-x" onclick="closeModal()">✕</span>
       </div>
       <form id="new-task-form" onsubmit="submitNewTask(event)">
         <div class="form-group">
@@ -614,10 +770,10 @@
   <!-- Edit Assign Group Modal -->
   <div class="modal" id="assign-modal" onclick="if(event.target===this)closeAssignModal()">
     <div class="modal-content">
-      <div class="sheet-handle"></div>
-      <div class="modal-header">
+      <div class="sheet-bar"></div>
+      <div class="modal-hdr">
         <h3>👷 Edit Assign Group</h3>
-        <span class="modal-close" onclick="closeAssignModal()">✕</span>
+        <span class="modal-x" onclick="closeAssignModal()">✕</span>
       </div>
       <form onsubmit="submitAssignUpdate(event)">
         <input type="hidden" id="edit-assign-row">
@@ -634,10 +790,10 @@
   <!-- Edit Comments Modal -->
   <div class="modal" id="comment-modal" onclick="if(event.target===this)closeCommentModal()">
     <div class="modal-content">
-      <div class="sheet-handle"></div>
-      <div class="modal-header">
+      <div class="sheet-bar"></div>
+      <div class="modal-hdr">
         <h3>💬 Edit Comments</h3>
-        <span class="modal-close" onclick="closeCommentModal()">✕</span>
+        <span class="modal-x" onclick="closeCommentModal()">✕</span>
       </div>
       <form onsubmit="submitCommentUpdate(event)">
         <input type="hidden" id="edit-comment-row">
@@ -653,10 +809,10 @@
   <!-- Edit Priority Modal (Admin Only) -->
   <div class="modal" id="priority-modal" onclick="if(event.target===this)closePriorityModal()">
     <div class="modal-content">
-      <div class="sheet-handle"></div>
-      <div class="modal-header">
+      <div class="sheet-bar"></div>
+      <div class="modal-hdr">
         <h3>⚡ Edit Task Priority (Admin Only)</h3>
-        <span class="modal-close" onclick="closePriorityModal()">✕</span>
+        <span class="modal-x" onclick="closePriorityModal()">✕</span>
       </div>
       <form onsubmit="submitPriorityUpdate(event)">
         <input type="hidden" id="edit-priority-row">
@@ -664,9 +820,9 @@
           <label>Select Priority</label>
           <select id="edit-priority-input">
             <option value="Urgent">🔥 Urgent</option>
-            <option value="High">⬆ High</option>
+            <option value="High">▲ High</option>
             <option value="Medium">◆ Medium</option>
-            <option value="Normal">Normal</option>
+            <option value="Normal">● Normal</option>
           </select>
         </div>
         <button type="submit" class="btn-submit">Update Priority</button>
@@ -765,7 +921,7 @@
           canView = true;
           isEditor = true;
           isAdmin = true;
-          document.getElementById('user-info-text').innerText = "👑 Admin: Arif";
+          document.getElementById('user-info-text').innerText = "👑 Admin • Arif";
           roleBadge.innerText = "Admin";
           roleBadge.className = "role-badge badge-editor";
         } else {
@@ -776,14 +932,14 @@
             if (found.status === 'Approved') {
               canView = true;
               isEditor = true;
-              document.getElementById('user-info-text').innerText = "👤 " + myName + " (" + myPhone + ")";
-              roleBadge.innerText = "✏️ Editor";
+              document.getElementById('user-info-text').innerText = "👤 " + myName + " • " + myPhone;
+              roleBadge.innerText = "Editor";
               roleBadge.className = "role-badge badge-editor";
             } else if (found.status === 'Viewer') {
               canView = true;
               isEditor = false;
-              document.getElementById('user-info-text').innerText = "👁️ " + myName + " (" + myPhone + ")";
-              roleBadge.innerText = "👁️ View Only";
+              document.getElementById('user-info-text').innerText = "👁️ " + myName + " • " + myPhone;
+              roleBadge.innerText = "View Only";
               roleBadge.className = "role-badge badge-viewer";
             } else if (found.status === 'Pending') {
               pendingBox.style.display = 'block';
@@ -863,8 +1019,13 @@
     function setTab(tab, el) {
       currentTab = tab;
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      el.classList.add('active');
+      if (el) el.classList.add('active');
       renderTasks();
+    }
+
+    function quickTab(tab) {
+      const targetEl = document.querySelector(`.tab[data-tab="${tab}"]`);
+      setTab(tab, targetEl);
     }
 
     function renderTasks() {
@@ -888,22 +1049,24 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding: 50px 20px; color:#475569; font-weight:700;">🔍 No matching tasks found!</div>';
+        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding: 60px 20px; color:#475569; font-weight:700;">🔍 No matching tasks found!</div>';
         return;
       }
 
+      const pencilSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
+
       container.innerHTML = filtered.map(t => {
         let cardClass = '';
-        let badgeClass = 'status-todo';
+        let statusClass = 'st-todo';
         
         const isTodo = (t.status === 'To Do' || !t.status);
         const isInProgress = (t.status === 'In Progress');
         const isHold = (t.status === 'Hold');
         const isCompleted = (t.status === 'Completed');
 
-        if (isInProgress) { cardClass = 'in-progress'; badgeClass = 'status-in-progress'; }
-        else if (isHold) { cardClass = 'hold'; badgeClass = 'status-hold'; }
-        else if (isCompleted) { cardClass = 'completed'; badgeClass = 'status-completed'; }
+        if (isInProgress) { cardClass = 'in-progress'; statusClass = 'st-prog'; }
+        else if (isHold) { cardClass = 'hold'; statusClass = 'st-hold'; }
+        else if (isCompleted) { cardClass = 'completed'; statusClass = 'st-done'; }
 
         const disableProg = !isEditor || isInProgress || isCompleted;
         const disableHold = !isEditor || isHold || isCompleted;
@@ -911,25 +1074,25 @@
 
         const prioVal = t.priority || 'Normal';
         let prioClass = 'prio-normal';
-        let prioText = 'Normal';
+        let prioText = '● Normal';
         if (prioVal === 'Urgent') { prioClass = 'prio-urgent'; prioText = '🔥 Urgent'; }
-        else if (prioVal === 'High') { prioClass = 'prio-high'; prioText = '⬆ High'; }
+        else if (prioVal === 'High') { prioClass = 'prio-high'; prioText = '▲ High'; }
         else if (prioVal === 'Medium') { prioClass = 'prio-medium'; prioText = '◆ Medium'; }
 
         const canEditPrio = (isAdmin && (isTodo || isInProgress || isHold));
 
         let dateLogs = [];
-        if (t.inProgressDate) dateLogs.push(`<b>In Progress:</b> ${t.inProgressDate.replace(/\n/g, ', ')}`);
-        if (t.holdDate) dateLogs.push(`<b>Hold:</b> ${t.holdDate.replace(/\n/g, ', ')}`);
-        if (t.completedDate) dateLogs.push(`<b>Completed:</b> ${t.completedDate}`);
+        if (t.inProgressDate) dateLogs.push(`<b>In Progress:</b> <span class="mono">${t.inProgressDate.replace(/\n/g, ', ')}</span>`);
+        if (t.holdDate) dateLogs.push(`<b>Hold:</b> <span class="mono">${t.holdDate.replace(/\n/g, ', ')}</span>`);
+        if (t.completedDate) dateLogs.push(`<b>Completed:</b> <span class="mono">${t.completedDate}</span>`);
 
         const canEditComment = (!isCompleted && isEditor);
         let commentHtml = '';
         if (t.comments || canEditComment) {
-          commentHtml = `<div class="comment-row">`;
+          commentHtml = `<div class="comment-box">`;
           if (t.comments) commentHtml += `<span style="color:#b91c1c; font-weight:700;">💬 ${t.comments}</span>`;
-          else commentHtml += `<span style="color:#64748b; font-size:0.74rem; font-weight:600;">💬 No comments</span>`;
-          if (canEditComment) commentHtml += `<button class="btn-mini btn-edit-comment" onclick="openCommentModal(${t.rowIndex})">${t.comments ? '✏️ Edit' : '+ Add'}</button>`;
+          else commentHtml += `<span style="color:#64748b; font-size:0.73rem; font-weight:600;">💬 No comments</span>`;
+          if (canEditComment) commentHtml += `<button class="edit-chip note" onclick="openCommentModal(${t.rowIndex})">${pencilSvg} ${t.comments ? 'Edit' : 'Add'}</button>`;
           commentHtml += `</div>`;
         }
 
@@ -937,33 +1100,47 @@
 
         return `
           <div class="card ${cardClass}">
-            <div>
-              <div class="card-top">
-                <div style="display:flex; align-items:center; gap:7px;">
-                  <span class="sr-pill">#${t.sr}</span>
-                  <span class="badge badge-unit">${t.unit || 'General'}</span>
+            <div class="card-inner">
+              <div class="card-header">
+                <div class="card-id-group">
+                  <span class="sr-tag mono">#${t.sr}</span>
+                  <span class="unit-tag">${t.unit || 'General'}</span>
                 </div>
-                <span class="badge ${badgeClass}">${t.status || 'To Do'}</span>
+                <span class="status-pill ${statusClass}">${t.status || 'To Do'}</span>
               </div>
-              <div class="desc">${t.desc}</div>
-              <div class="meta">
-                ${t.person ? `<span class="meta-chip">👤 <b>Officer:</b> ${t.person}</span>` : ''}
-                <span class="meta-chip">
-                  👷 <b>Assign:</b> ${t.assignGroup || 'Unassigned'}
-                  ${(isTodo && isEditor) ? `<button class="btn-mini btn-edit-assign" onclick="openAssignModal(${t.rowIndex}, '${safeAssign}')">✏️ Edit</button>` : ''}
-                </span>
-                <span class="meta-chip">
-                  ⚡ <span class="prio-badge ${prioClass}">${prioText}</span>
-                  ${canEditPrio ? `<button class="btn-mini btn-edit-prio" onclick="openPriorityModal(${t.rowIndex})">✏️ Edit</button>` : ''}
-                </span>
+
+              <div class="task-title">${t.desc}</div>
+
+              <div class="info-grid">
+                <div class="info-cell">
+                  <span class="info-lbl">Assigned To</span>
+                  <div class="info-val">
+                    <span>${t.assignGroup || 'Unassigned'}</span>
+                    ${(isTodo && isEditor) ? `<button class="edit-chip" onclick="openAssignModal(${t.rowIndex}, '${safeAssign}')">${pencilSvg}</button>` : ''}
+                  </div>
+                </div>
+                <div class="info-cell">
+                  <span class="info-lbl">Priority</span>
+                  <div class="info-val">
+                    <span class="prio-pill ${prioClass}">${prioText}</span>
+                    ${canEditPrio ? `<button class="edit-chip warn" onclick="openPriorityModal(${t.rowIndex})">${pencilSvg}</button>` : ''}
+                  </div>
+                </div>
+                ${t.person ? `
+                <div class="info-cell full">
+                  <span class="info-lbl">Responsible Officer</span>
+                  <div class="info-val"><span>👤 ${t.person}</span></div>
+                </div>` : ''}
               </div>
-              ${dateLogs.length ? `<div class="date-log">📅 ${dateLogs.join('<br>📅 ')}</div>` : ''}
+
+              ${dateLogs.length ? `<div class="date-strip">📅 ${dateLogs.join('<br>📅 ')}</div>` : ''}
               ${commentHtml}
             </div>
-            <div class="actions">
-              <button class="btn-act btn-prog" ${disableProg ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'In Progress')">▶ In Progress</button>
-              <button class="btn-act btn-hold" ${disableHold ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'Hold')">⏸ Hold</button>
-              <button class="btn-act btn-done" ${disableDone ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'Completed')">✔ Complete</button>
+
+            <div class="card-actions">
+              <button class="act-btn act-prog" ${disableProg ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'In Progress')">▶ In Progress</button>
+              <button class="act-btn act-hold" ${disableHold ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'Hold')">⏸ Hold</button>
+              <button class="act-btn act-done" ${disableDone ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'Completed')">✔ Complete</button>
             </div>
           </div>
         `;
@@ -1039,7 +1216,7 @@
           <div class="user-row">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <div>
-                <div style="font-weight:800; font-size:0.9rem; color:#090d16;">${u.name}</div>
+                <div style="font-weight:800; font-size:0.9rem; color:#0b0f19;">${u.name}</div>
                 <div style="font-size:0.76rem; color:#0284c7; font-weight:600;">${u.phone}</div>
               </div>
               <div style="font-size:0.72rem; background:#e2e8f0; padding:4px 9px; border-radius:8px; font-weight:700; color:#1e293b;">
