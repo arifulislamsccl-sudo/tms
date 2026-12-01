@@ -3,113 +3,414 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#1e293b">
+  <meta name="theme-color" content="#0f172a">
   <title>Task Management System by Arif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #e2e8f0; color: #0f172a; padding-bottom: 90px; }
-    
-    .lock-screen { display: none; position: fixed; inset: 0; background: #0f172a; color: white; z-index: 250; flex-direction: column; justify-content: center; align-items: center; padding: 24px; }
-    .lock-card { background: #ffffff; color: #0f172a; width: 100%; max-width: 380px; border-radius: 16px; padding: 24px 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); text-align: center; }
-    .lock-icon { font-size: 2.6rem; margin-bottom: 8px; }
-    .lock-card h3 { font-size: 1.15rem; margin-bottom: 6px; color: #1e293b; }
-    .lock-card p { font-size: 0.8rem; color: #64748b; margin-bottom: 16px; line-height: 1.4; }
-    .pending-box { display: none; background: #fef9c3; border: 1px solid #fde047; color: #854d0e; padding: 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; margin-bottom: 16px; line-height: 1.45; }
-    .blocked-box { display: none; background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; margin-bottom: 16px; }
+    :root {
+      --bg-page: #edf2f7;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
 
-    .header { background: #1e293b; color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
-    .header-top { display: flex; justify-content: space-between; align-items: center; }
-    .header h2 { font-size: 1rem; font-weight: 600; }
-    .header-btns { display: flex; gap: 6px; align-items: center; }
-    .top-btn { background: rgba(255,255,255,0.15); padding: 5px 9px; border-radius: 6px; font-size: 0.72rem; cursor: pointer; font-weight: 600; }
-    
-    .role-bar { margin-top: 8px; padding: 6px 10px; border-radius: 6px; font-size: 0.75rem; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.08); }
-    .role-badge { padding: 2px 8px; border-radius: 10px; font-weight: 700; font-size: 0.68rem; color: white; }
-    .badge-editor { background: #22c55e; }
-    .badge-viewer { background: #0284c7; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg-page); color: var(--slate-900); padding-bottom: 100px; min-height: 100vh; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
-    .stat-card { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 6px; text-align: center; }
-    .stat-card .num { font-size: 1.05rem; font-weight: bold; }
-    .stat-card .label { font-size: 0.65rem; color: #94a3b8; }
-    
-    .filter-bar { padding: 12px 14px; background: white; border-bottom: 1px solid #cbd5e1; display: flex; gap: 8px; }
-    .filter-bar input, .filter-bar select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.85rem; outline: none; background: #f8fafc; }
-    
-    .status-tabs { display: flex; gap: 8px; padding: 10px 14px; overflow-x: auto; background: white; border-bottom: 1px solid #cbd5e1; }
-    .tab { padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #f1f5f9; color: #475569; white-space: nowrap; cursor: pointer; border: 1px solid #cbd5e1; }
-    .tab.active { background: #0f172a; color: white; border-color: #0f172a; }
-    
-    .task-list { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .card { background: #ffffff; border-radius: 12px; padding: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); border: 1px solid #cbd5e1; border-left: 6px solid #64748b; }
-    .card.in-progress { background: #fef9c3; border-color: #fde047; border-left: 6px solid #ca8a04; }
-    .card.hold { background: #f3e8ff; border-color: #d8b4fe; border-left: 6px solid #9333ea; }
-    .card.completed { background: #dcfce7; border-color: #86efac; border-left: 6px solid #16a34a; }
-    
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .badge { font-size: 0.72rem; padding: 4px 10px; border-radius: 12px; font-weight: 700; }
-    .badge-unit { background: rgba(255,255,255,0.85); color: #0369a1; border: 1px solid rgba(3,105,161,0.2); }
-    
-    .status-in-progress { background: #eab308; color: #ffffff; }
-    .status-hold { background: #9333ea; color: #ffffff; }
-    .status-completed { background: #16a34a; color: #ffffff; }
+    /* 🔒 Premium Lock Screen */
+    .lock-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 55%, #020617 100%);
+      color: white;
+      z-index: 250;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .lock-card {
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--slate-900);
+      width: 100%;
+      max-width: 390px;
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      animation: fadeUp 0.35s ease;
+    }
+    .lock-icon {
+      width: 64px; height: 64px; margin: 0 auto 14px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.9rem;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+    }
+    .lock-card h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; color: var(--slate-900); letter-spacing: -0.02em; }
+    .lock-card p { font-size: 0.82rem; color: var(--slate-500); margin-bottom: 20px; line-height: 1.5; }
+    .pending-box { display: none; background: #fef9c3; border: 1px solid #fde047; color: #854d0e; padding: 14px; border-radius: 14px; font-size: 0.83rem; font-weight: 600; margin-bottom: 18px; line-height: 1.5; }
+    .blocked-box { display: none; background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 14px; border-radius: 14px; font-size: 0.83rem; font-weight: 600; margin-bottom: 18px; }
+
+    /* 🏭 Sticky Premium Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+      color: white;
+      padding: 16px 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .header-inner, .content-wrap { max-width: 980px; margin: 0 auto; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand-title { display: flex; align-items: center; gap: 8px; }
+    .brand-logo {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3);
+    }
+    .header h2 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; }
+    .header-btns { display: flex; gap: 7px; align-items: center; }
+    .top-btn {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.73rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .top-btn:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.22); }
+
+    .role-bar {
+      margin-top: 10px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .role-badge { padding: 3px 10px; border-radius: 20px; font-weight: 700; font-size: 0.68rem; color: white; letter-spacing: 0.02em; }
+    .badge-editor { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 2px 6px rgba(34, 197, 94, 0.35); }
+    .badge-viewer { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::after { content: ''; position: absolute; bottom: 0; left: 20%; right: 20%; height: 2.5px; border-radius: 2px; background: rgba(255,255,255,0.2); }
+    .stat-card.st-prog::after { background: #fde047; }
+    .stat-card.st-hold::after { background: #d8b4fe; }
+    .stat-card.st-done::after { background: #86efac; }
+    .stat-card.st-todo::after { background: #94a3b8; }
+    .stat-card .num { font-size: 1.08rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .stat-card .label { font-size: 0.63rem; color: #94a3b8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; margin-top: 1px; }
+
+    /* 🔍 Search & Tabs Bar */
+    .controls-wrap { background: #ffffff; border-bottom: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03); }
+    .filter-bar { padding: 12px 14px 8px; display: flex; gap: 8px; max-width: 980px; margin: 0 auto; }
+    .filter-bar input, .filter-bar select {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      outline: none;
+      background: #f8fafc;
+      color: var(--slate-900);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .filter-bar input:focus, .filter-bar select:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    .status-tabs { display: flex; gap: 8px; padding: 8px 14px 12px; overflow-x: auto; max-width: 980px; margin: 0 auto; scrollbar-width: none; }
+    .status-tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      padding: 7px 14px;
+      border-radius: 22px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--slate-600);
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s ease;
+    }
+    .tab.active {
+      background: var(--slate-900);
+      color: white;
+      border-color: var(--slate-900);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    /* 📋 Task Grid & Cards */
+    .task-list { padding: 16px 14px; display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 980px; margin: 0 auto; }
+    @media (min-width: 720px) {
+      .task-list { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #e2e8f0;
+      border-left: 6px solid #64748b;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    /* Full Colored Backgrounds with Soft Premium Gradients */
+    .card.in-progress {
+      background: linear-gradient(145deg, #fefce8 0%, #fef08a 100%);
+      border-color: #fde047;
+      border-left: 6px solid #ca8a04;
+    }
+    .card.hold {
+      background: linear-gradient(145deg, #faf5ff 0%, #f3e8ff 100%);
+      border-color: #d8b4fe;
+      border-left: 6px solid #9333ea;
+    }
+    .card.completed {
+      background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%);
+      border-color: #86efac;
+      border-left: 6px solid #16a34a;
+    }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
+    .sr-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--slate-800);
+      background: rgba(255, 255, 255, 0.78);
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+    }
+    .badge { font-size: 0.7rem; padding: 4px 10px; border-radius: 20px; font-weight: 700; letter-spacing: 0.01em; }
+    .badge-unit { background: rgba(255, 255, 255, 0.9); color: #0369a1; border: 1px solid rgba(3, 105, 161, 0.2); box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+
+    .status-in-progress { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.28); }
+    .status-hold { background: linear-gradient(135deg, #a855f7, #7e22ce); color: #ffffff; box-shadow: 0 2px 6px rgba(126, 34, 206, 0.28); }
+    .status-completed { background: linear-gradient(135deg, #22c55e, #15803d); color: #ffffff; box-shadow: 0 2px 6px rgba(21, 128, 61, 0.28); }
     .status-todo { background: #64748b; color: #ffffff; }
 
     /* Priority Badges */
-    .prio-badge { font-size: 0.68rem; padding: 2px 8px; border-radius: 10px; font-weight: 700; display: inline-block; }
-    .prio-urgent { background: #dc2626; color: #ffffff; }
-    .prio-high { background: #ea580c; color: #ffffff; }
-    .prio-medium { background: #0284c7; color: #ffffff; }
-    .prio-normal { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
-    
-    .desc { font-size: 0.92rem; font-weight: 600; line-height: 1.45; color: #0f172a; margin-bottom: 10px; }
-    .meta { font-size: 0.78rem; color: #334155; margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .btn-edit-assign { background: #e0f2fe; color: #0284c7; border: 1px solid #7dd3fc; border-radius: 6px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer; margin-left: 4px; }
-    .btn-edit-comment { background: #fff7ed; color: #c2410c; border: 1px solid #fdba74; border-radius: 6px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
-    .btn-edit-prio { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 6px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer; margin-left: 4px; }
-    
-    .date-log { background: rgba(255,255,255,0.75); border: 1px dashed rgba(0,0,0,0.2); border-radius: 6px; padding: 6px 10px; font-size: 0.73rem; color: #1e293b; margin-bottom: 8px; line-height: 1.5; }
-    .comment-row { font-size: 0.76rem; margin-bottom: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-    
-    .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 10px; }
-    .btn-act { padding: 9px 4px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-    .btn-prog { background: #ffffff; color: #b45309; border: 1px solid #f59e0b; }
-    .btn-hold { background: #ffffff; color: #7e22ce; border: 1px solid #a855f7; }
-    .btn-done { background: #ffffff; color: #15803d; border: 1px solid #22c55e; }
-    .btn-act:disabled { background: rgba(255,255,255,0.45); color: #94a3b8; border-color: #cbd5e1; cursor: not-allowed; box-shadow: none; opacity: 0.55; }
-    
-    .fab { position: fixed; bottom: 22px; right: 22px; width: 56px; height: 56px; border-radius: 50%; background: #0284c7; color: white; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 12px rgba(2,132,199,0.5); cursor: pointer; z-index: 150; }
-    
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 300; align-items: flex-end; }
-    .modal-content { background: white; width: 100%; border-radius: 20px 20px 0 0; padding: 20px; max-height: 85vh; overflow-y: auto; }
-    .form-group { margin-bottom: 12px; text-align: left; }
-    .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: #475569; margin-bottom: 4px; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; }
-    .btn-submit { width: 100%; padding: 12px; background: #0284c7; color: white; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600; margin-top: 8px; cursor: pointer; }
-    
-    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 16px; padding: 5px 11px; font-size: 0.75rem; font-weight: 600; color: #334155; cursor: pointer; }
-    
-    .user-row { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; background: #f8fafc; }
+    .prio-badge { font-size: 0.68rem; padding: 2px 8px; border-radius: 8px; font-weight: 700; display: inline-block; }
+    .prio-urgent { background: linear-gradient(135deg, #ef4444, #dc2626); color: #ffffff; box-shadow: 0 2px 5px rgba(220, 38, 38, 0.25); }
+    .prio-high { background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff; }
+    .prio-medium { background: linear-gradient(135deg, #0ea5e9, #0284c7); color: #ffffff; }
+    .prio-normal { background: #e2e8f0; color: #475569; }
+
+    .desc { font-size: 0.93rem; font-weight: 600; line-height: 1.5; color: var(--slate-900); margin-bottom: 12px; }
+
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 10px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      color: var(--slate-800);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-mini {
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .btn-mini:active { transform: scale(0.93); }
+    .btn-edit-assign { background: #e0f2fe; color: #0284c7; border: 1px solid #7dd3fc; }
+    .btn-edit-comment { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+    .btn-edit-prio { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
+
+    .date-log {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px dashed rgba(15, 23, 42, 0.18);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.72rem;
+      color: var(--slate-800);
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+
+    .comment-row {
+      background: rgba(255, 255, 255, 0.68);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    /* Action Buttons inside Card */
+    .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; border-top: 1px solid rgba(15, 23, 42, 0.08); padding-top: 12px; margin-top: auto; }
+    .btn-act {
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-act:active:not(:disabled) { transform: scale(0.96); }
+    .btn-prog { background: #ffffff; color: #b45309; border: 1.5px solid #f59e0b; }
+    .btn-hold { background: #ffffff; color: #7e22ce; border: 1.5px solid #a855f7; }
+    .btn-done { background: #ffffff; color: #15803d; border: 1.5px solid #22c55e; }
+    .btn-act:disabled { background: rgba(255, 255, 255, 0.42); color: #94a3b8; border-color: #cbd5e1; cursor: not-allowed; box-shadow: none; opacity: 0.55; }
+
+    /* Floating Action Button (+) */
+    .fab {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 58px; height: 58px; border-radius: 18px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; font-weight: 500;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.45);
+      cursor: pointer; z-index: 150;
+      transition: transform 0.15s ease;
+    }
+    .fab:active { transform: scale(0.92); }
+
+    /* 📱 Bottom Sheet Modals */
+    .modal {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 300;
+      align-items: flex-end; justify-content: center;
+    }
+    .modal-content {
+      background: #ffffff;
+      width: 100%; max-width: 520px;
+      border-radius: 24px 24px 0 0;
+      padding: 14px 20px 24px;
+      max-height: 88vh; overflow-y: auto;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+      animation: slideUp 0.25s ease;
+    }
+    @media (min-width: 600px) {
+      .modal { align-items: center; padding: 20px; }
+      .modal-content { border-radius: 24px; }
+    }
+    .sheet-handle { width: 42px; height: 4px; background: #cbd5e1; border-radius: 4px; margin: 0 auto 14px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-header h3 { font-size: 1.05rem; font-weight: 800; color: var(--slate-900); }
+    .modal-close {
+      width: 30px; height: 30px; border-radius: 50%; background: #f1f5f9;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; cursor: pointer; color: var(--slate-600); font-weight: 700;
+    }
+
+    .form-group { margin-bottom: 13px; text-align: left; }
+    .form-group label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--slate-600); margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      font-size: 0.9rem; background: #f8fafc; outline: none; transition: border-color 0.2s, background 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary); background: #ffffff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    .btn-submit {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: white; border: none; border-radius: 12px;
+      font-size: 0.95rem; font-weight: 700; margin-top: 8px; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+      transition: transform 0.12s ease;
+    }
+    .btn-submit:active { transform: scale(0.98); }
+
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 20px; padding: 5px 12px; font-size: 0.74rem; font-weight: 600; color: #334155; cursor: pointer; }
+    .chip:active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .user-row { display: flex; flex-direction: column; gap: 9px; padding: 13px; border: 1px solid #e2e8f0; border-radius: 14px; margin-bottom: 10px; background: #f8fafc; }
     .role-btn-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-    .btn-sm { padding: 7px 6px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-align: center; border: 1px solid transparent; }
+    .btn-sm { padding: 8px 6px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-align: center; border: 1px solid transparent; }
     .btn-sm:disabled { opacity: 1; cursor: default; box-shadow: inset 0 0 0 2px #0f172a; }
 
-    .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.85); color: white; z-index: 400; justify-content: center; align-items: center; font-weight: 600; font-size: 0.95rem; }
+    /* 🔄 Premium Animated Loader */
+    .loading-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      color: white; z-index: 400;
+      flex-direction: column; gap: 12px;
+      justify-content: center; align-items: center;
+      font-weight: 600; font-size: 0.92rem;
+    }
+    .spinner {
+      width: 38px; height: 38px;
+      border: 3.5px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes slideUp { from { transform: translateY(35px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes fadeUp { from { transform: translateY(15px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
   </style>
 </head>
 <body>
 
+  <!-- 🔒 Lock Screen -->
   <div class="lock-screen" id="lock-screen">
     <div class="lock-card">
-      <div class="lock-icon">🔒</div>
+      <div class="lock-icon">🔐</div>
       <h3>Task Management System</h3>
-      <p>Restricted Access. Only authorized users approved by Admin can view or update tasks.</p>
+      <p>Restricted Workspace. Sign in with an Admin-approved email address to view or update plant tasks.</p>
 
       <div class="pending-box" id="pending-box">
         ✅ Request Sent Successfully!<br>
         ⏳ Waiting for Admin approval.<br>
-        <button type="button" onclick="fetchData()" style="margin-top:10px; padding:7px 14px; background:#ca8a04; color:white; border:none; border-radius:6px; font-weight:700; cursor:pointer;">🔄 Check Approval Status</button>
+        <button type="button" onclick="fetchData()" style="margin-top:10px; padding:8px 16px; background:#ca8a04; color:white; border:none; border-radius:8px; font-weight:700; cursor:pointer;">🔄 Check Approval Status</button>
       </div>
 
       <div class="blocked-box" id="blocked-box">
@@ -128,49 +429,57 @@
         <button type="submit" class="btn-submit">🔑 Request Access / Login</button>
       </form>
 
-      <div style="margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 12px;">
-        <span style="font-size: 0.78rem; color: #64748b; cursor: pointer; font-weight: 600;" onclick="openAdminModal()">👑 Admin Login</span>
+      <div style="margin-top: 18px; border-top: 1px solid #e2e8f0; padding-top: 14px;">
+        <span style="font-size: 0.8rem; color: #475569; cursor: pointer; font-weight: 700;" onclick="openAdminModal()">👑 Admin Login</span>
       </div>
     </div>
   </div>
 
+  <!-- ✅ Main Dashboard -->
   <div id="main-app" style="display: none;">
     <div class="header">
-      <div class="header-top">
-        <h2>🏭 Task Management System</h2>
-        <div class="header-btns">
-          <span class="top-btn" onclick="openAdminModal()">👑 Admin</span>
-          <span class="top-btn" onclick="fetchData()">🔄 Refresh</span>
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="brand-title">
+            <div class="brand-logo">🏭</div>
+            <h2>Task Management System</h2>
+          </div>
+          <div class="header-btns">
+            <span class="top-btn" onclick="openAdminModal()">👑 Admin</span>
+            <span class="top-btn" onclick="fetchData()">🔄 Refresh</span>
+          </div>
+        </div>
+
+        <div class="role-bar">
+          <div id="user-info-text">👤 Authorized User</div>
+          <span id="role-badge" class="role-badge badge-editor">Approved</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="num" id="cnt-total">0</div><div class="label">Total</div></div>
+          <div class="stat-card st-prog"><div class="num" id="cnt-prog" style="color:#fde047;">0</div><div class="label">Prog</div></div>
+          <div class="stat-card st-hold"><div class="num" id="cnt-hold" style="color:#d8b4fe;">0</div><div class="label">Hold</div></div>
+          <div class="stat-card st-done"><div class="num" id="cnt-done" style="color:#86efac;">0</div><div class="label">Done</div></div>
+          <div class="stat-card st-todo"><div class="num" id="cnt-pending" style="color:#cbd5e1;">0</div><div class="label">To-Do</div></div>
         </div>
       </div>
-
-      <div class="role-bar">
-        <div id="user-info-text">👤 Authorized User</div>
-        <span id="role-badge" class="role-badge badge-editor">Approved</span>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card"><div class="num" id="cnt-total">0</div><div class="label">Total</div></div>
-        <div class="stat-card"><div class="num" id="cnt-prog" style="color:#fde047;">0</div><div class="label">Prog</div></div>
-        <div class="stat-card"><div class="num" id="cnt-hold" style="color:#d8b4fe;">0</div><div class="label">Hold</div></div>
-        <div class="stat-card"><div class="num" id="cnt-done" style="color:#86efac;">0</div><div class="label">Done</div></div>
-        <div class="stat-card"><div class="num" id="cnt-pending" style="color:#cbd5e1;">0</div><div class="label">To-Do</div></div>
-      </div>
     </div>
 
-    <div class="filter-bar">
-      <input type="text" id="search-input" placeholder="🔍 Search task, Sr., priority or name..." oninput="renderTasks()">
-      <select id="unit-filter" onchange="renderTasks()">
-        <option value="">All Units</option>
-      </select>
-    </div>
+    <div class="controls-wrap">
+      <div class="filter-bar">
+        <input type="text" id="search-input" placeholder="🔍 Search task, #Sr., priority or name..." oninput="renderTasks()">
+        <select id="unit-filter" onchange="renderTasks()">
+          <option value="">All Units</option>
+        </select>
+      </div>
 
-    <div class="status-tabs">
-      <div class="tab active" onclick="setTab('All', this)">All</div>
-      <div class="tab" onclick="setTab('In Progress', this)">🟨 In Progress</div>
-      <div class="tab" onclick="setTab('Hold', this)">🟪 Hold</div>
-      <div class="tab" onclick="setTab('To Do', this)">⬜ To Do</div>
-      <div class="tab" onclick="setTab('Completed', this)">🟩 Completed</div>
+      <div class="status-tabs">
+        <div class="tab active" onclick="setTab('All', this)">All Tasks</div>
+        <div class="tab" onclick="setTab('In Progress', this)">🟨 In Progress</div>
+        <div class="tab" onclick="setTab('Hold', this)">🟪 Hold</div>
+        <div class="tab" onclick="setTab('To Do', this)">⬜ To Do</div>
+        <div class="tab" onclick="setTab('Completed', this)">🟩 Completed</div>
+      </div>
     </div>
 
     <div class="task-list" id="task-container"></div>
@@ -178,29 +487,31 @@
   </div>
 
   <!-- Admin Approval Modal -->
-  <div class="modal" id="admin-modal">
+  <div class="modal" id="admin-modal" onclick="if(event.target===this)closeAdminModal()">
     <div class="modal-content">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
         <h3>👑 Admin Permission Control</h3>
-        <span style="font-size:1.4rem; cursor:pointer;" onclick="closeAdminModal()">✕</span>
+        <span class="modal-close" onclick="closeAdminModal()">✕</span>
       </div>
       <div class="form-group" id="admin-pin-box">
         <label>Enter Admin PIN</label>
         <div style="display:flex; gap:8px;">
           <input type="password" id="admin-pin-input" placeholder="Enter Admin PIN">
-          <button type="button" class="btn-submit" style="margin-top:0; width:auto; padding:0 16px;" onclick="unlockAdminAsEditor()">Unlock</button>
+          <button type="button" class="btn-submit" style="margin-top:0; width:auto; padding:0 18px;" onclick="unlockAdminAsEditor()">Unlock</button>
         </div>
       </div>
       <div id="admin-user-list" style="margin-top:14px; display:none;"></div>
     </div>
   </div>
 
-  <!-- Add New Task Modal (Priority shown to all Editors) -->
-  <div class="modal" id="task-modal">
+  <!-- Add New Task Modal -->
+  <div class="modal" id="task-modal" onclick="if(event.target===this)closeModal()">
     <div class="modal-content">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3>Add New Task</h3>
-        <span style="font-size:1.4rem; cursor:pointer; padding:4px;" onclick="closeModal()">✕</span>
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h3>➕ Add New Task</h3>
+        <span class="modal-close" onclick="closeModal()">✕</span>
       </div>
       <form id="new-task-form" onsubmit="submitNewTask(event)">
         <div class="form-group">
@@ -212,21 +523,23 @@
           <input type="text" name="unit" list="unit-list" required placeholder="e.g. Adhesive, Brine, H2O2 Unit...">
           <datalist id="unit-list"></datalist>
         </div>
-        <div class="form-group">
-          <label>Priority</label>
-          <select name="priority">
-            <option value="Normal" selected>Normal</option>
-            <option value="Medium">Medium</option>
-            <option value="High">High</option>
-            <option value="Urgent">Urgent</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Status</label>
-          <select name="status">
-            <option value="To Do">To Do</option>
-            <option value="In Progress">In Progress</option>
-          </select>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label>Priority</label>
+            <select name="priority">
+              <option value="Normal" selected>Normal</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select name="status">
+              <option value="To Do">To Do</option>
+              <option value="In Progress">In Progress</option>
+            </select>
+          </div>
         </div>
         <div class="form-group">
           <label>Responsible Person</label>
@@ -248,11 +561,12 @@
   </div>
 
   <!-- Edit Assign Group Modal -->
-  <div class="modal" id="assign-modal">
+  <div class="modal" id="assign-modal" onclick="if(event.target===this)closeAssignModal()">
     <div class="modal-content">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3>Edit Assign Group</h3>
-        <span style="font-size:1.4rem; cursor:pointer; padding:4px;" onclick="closeAssignModal()">✕</span>
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h3>👷 Edit Assign Group</h3>
+        <span class="modal-close" onclick="closeAssignModal()">✕</span>
       </div>
       <form onsubmit="submitAssignUpdate(event)">
         <input type="hidden" id="edit-assign-row">
@@ -266,12 +580,13 @@
     </div>
   </div>
 
-  <!-- Edit Comments Modal (To Do / Hold / In Progress) -->
-  <div class="modal" id="comment-modal">
+  <!-- Edit Comments Modal -->
+  <div class="modal" id="comment-modal" onclick="if(event.target===this)closeCommentModal()">
     <div class="modal-content">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
         <h3>💬 Edit Comments</h3>
-        <span style="font-size:1.4rem; cursor:pointer; padding:4px;" onclick="closeCommentModal()">✕</span>
+        <span class="modal-close" onclick="closeCommentModal()">✕</span>
       </div>
       <form onsubmit="submitCommentUpdate(event)">
         <input type="hidden" id="edit-comment-row">
@@ -284,12 +599,13 @@
     </div>
   </div>
 
-  <!-- Edit Priority Modal (Admin Only for To Do / In Progress / Hold) -->
-  <div class="modal" id="priority-modal">
+  <!-- Edit Priority Modal (Admin Only) -->
+  <div class="modal" id="priority-modal" onclick="if(event.target===this)closePriorityModal()">
     <div class="modal-content">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
         <h3>⚡ Edit Task Priority (Admin Only)</h3>
-        <span style="font-size:1.4rem; cursor:pointer; padding:4px;" onclick="closePriorityModal()">✕</span>
+        <span class="modal-close" onclick="closePriorityModal()">✕</span>
       </div>
       <form onsubmit="submitPriorityUpdate(event)">
         <input type="hidden" id="edit-priority-row">
@@ -307,7 +623,11 @@
     </div>
   </div>
 
-  <div class="loading-overlay" id="loader">🔄 Loading...</div>
+  <!-- Loader -->
+  <div class="loading-overlay" id="loader">
+    <div class="spinner"></div>
+    <div>Syncing with Google Sheet...</div>
+  </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyuBzd3SIWpXY8pPfOe_zs6dcEAC9c4TEJERSdNY5L1aShUEqSP1E28DYTEe4LyHB6B/exec";
@@ -517,7 +837,7 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = '<div style="text-align:center; padding: 40px; color:#64748b;">No tasks found!</div>';
+        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding: 50px 20px; color:#64748b; font-weight:600;">🔍 No matching tasks found!</div>';
         return;
       }
 
@@ -557,7 +877,8 @@
         if (t.comments || canEditComment) {
           commentHtml = `<div class="comment-row">`;
           if (t.comments) commentHtml += `<span style="color:#b91c1c; font-weight:600;">💬 ${t.comments}</span>`;
-          if (canEditComment) commentHtml += `<button class="btn-edit-comment" onclick="openCommentModal(${t.rowIndex})">${t.comments ? '✏️ Edit' : '💬 + Comment'}</button>`;
+          else commentHtml += `<span style="color:#64748b; font-size:0.72rem;">No comments</span>`;
+          if (canEditComment) commentHtml += `<button class="btn-mini btn-edit-comment" onclick="openCommentModal(${t.rowIndex})">${t.comments ? '✏️ Edit' : '+ Comment'}</button>`;
           commentHtml += `</div>`;
         }
 
@@ -565,25 +886,29 @@
 
         return `
           <div class="card ${cardClass}">
-            <div class="card-top">
-              <span style="font-weight:800; color:#1e293b;">#${t.sr}</span>
-              <span class="badge badge-unit">${t.unit || 'General'}</span>
-              <span class="badge ${badgeClass}">${t.status || 'To Do'}</span>
+            <div>
+              <div class="card-top">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="sr-pill">#${t.sr}</span>
+                  <span class="badge badge-unit">${t.unit || 'General'}</span>
+                </div>
+                <span class="badge ${badgeClass}">${t.status || 'To Do'}</span>
+              </div>
+              <div class="desc">${t.desc}</div>
+              <div class="meta">
+                ${t.person ? `<span class="meta-chip">👤 <b>Officer:</b> ${t.person}</span>` : ''}
+                <span class="meta-chip">
+                  👷 <b>Assign:</b> ${t.assignGroup || 'Unassigned'}
+                  ${(isTodo && isEditor) ? `<button class="btn-mini btn-edit-assign" onclick="openAssignModal(${t.rowIndex}, '${safeAssign}')">✏️</button>` : ''}
+                </span>
+                <span class="meta-chip">
+                  ⚡ <span class="prio-badge ${prioClass}">${prioText}</span>
+                  ${canEditPrio ? `<button class="btn-mini btn-edit-prio" onclick="openPriorityModal(${t.rowIndex})">✏️</button>` : ''}
+                </span>
+              </div>
+              ${dateLogs.length ? `<div class="date-log">📅 ${dateLogs.join('<br>📅 ')}</div>` : ''}
+              ${commentHtml}
             </div>
-            <div class="desc">${t.desc}</div>
-            <div class="meta">
-              ${t.person ? `<span>👤 <b>Officer:</b> ${t.person}</span>` : ''}
-              <span>
-                👷 <b>Assign:</b> ${t.assignGroup || 'Unassigned'}
-                ${(isTodo && isEditor) ? `<button class="btn-edit-assign" onclick="openAssignModal(${t.rowIndex}, '${safeAssign}')">✏️ Edit</button>` : ''}
-              </span>
-              <span>
-                ⚡ <b>Priority:</b> <span class="prio-badge ${prioClass}">${prioText}</span>
-                ${canEditPrio ? `<button class="btn-edit-prio" onclick="openPriorityModal(${t.rowIndex})">✏️ Edit</button>` : ''}
-              </span>
-            </div>
-            ${dateLogs.length ? `<div class="date-log">📅 ${dateLogs.join('<br>📅 ')}</div>` : ''}
-            ${commentHtml}
             <div class="actions">
               <button class="btn-act btn-prog" ${disableProg ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'In Progress')">▶ In Progress</button>
               <button class="btn-act btn-hold" ${disableHold ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'Hold')">⏸ Hold</button>
@@ -666,7 +991,7 @@
                 <div style="font-weight:700; font-size:0.88rem; color:#0f172a;">${u.name}</div>
                 <div style="font-size:0.75rem; color:#0284c7;">${u.phone}</div>
               </div>
-              <div style="font-size:0.72rem; background:#e2e8f0; padding:3px 8px; border-radius:8px; font-weight:700; color:#334155;">
+              <div style="font-size:0.72rem; background:#e2e8f0; padding:3px 9px; border-radius:8px; font-weight:700; color:#334155;">
                 ${statusLabel}
               </div>
             </div>
