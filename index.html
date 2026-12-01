@@ -16,7 +16,13 @@
       --slate-700: #334155;
       --slate-500: #64748b;
       --accent: #0284c7;
-      --accent-glow: rgba(14, 165, 233, 0.32);
+    }
+
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden;
+      background-color: var(--bg-canvas);
     }
 
     * {
@@ -41,7 +47,7 @@
       background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
       background-size: 20px 20px;
       color: var(--slate-900);
-      padding-bottom: 105px;
+      padding-bottom: 105px !important;
       min-height: 100vh;
     }
 
@@ -83,15 +89,21 @@
     .pending-box { display: none; background: #fef9c3; border: 1.5px solid #eab308; color: #713f12; padding: 14px; border-radius: 14px; font-size: 0.83rem; font-weight: 700; margin-bottom: 18px; line-height: 1.5; }
     .blocked-box { display: none; background: #fee2e2; border: 1.5px solid #ef4444; color: #991b1b; padding: 14px; border-radius: 14px; font-size: 0.83rem; font-weight: 700; margin-bottom: 18px; }
 
+    /* 📌 Fixed Top Shell (0px থেকে শুরু হবে, উপরে কোনো সাদা জায়গা থাকবে না) */
+    .top-shell {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      box-shadow: 0 6px 24px rgba(11, 15, 25, 0.14);
+    }
+
     /* 🏭 Obsidian Command Header */
     .header {
       background: linear-gradient(145deg, #0b0f19 0%, #111827 55%, #0f172a 100%);
       color: #ffffff;
-      padding: 14px 16px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 10px 30px rgba(11, 15, 25, 0.28);
+      padding: 14px 16px 15px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .header-inner { max-width: 1040px; margin: 0 auto; }
@@ -105,8 +117,8 @@
       box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
       flex-shrink: 0;
     }
-    .brand-text h2 { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-    .brand-sub { font-size: 0.68rem; color: #94a3b8; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-top: 2px; }
+    .brand-text h2 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-sub { font-size: 0.73rem; color: #cbd5e1; font-weight: 600; letter-spacing: 0.01em; margin-top: 2px; }
 
     .header-actions { display: flex; gap: 7px; align-items: center; }
     .hdr-btn {
@@ -124,7 +136,7 @@
     .hdr-btn:active { transform: scale(0.94); background: rgba(255, 255, 255, 0.22); }
 
     .role-strip {
-      margin-top: 11px;
+      margin-top: 10px;
       padding: 7px 12px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.06);
@@ -149,7 +161,7 @@
     .badge-viewer { background: linear-gradient(135deg, #38bdf8, #0284c7); }
 
     /* Interactive KPI Bento Strip */
-    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 11px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 10px; }
     .kpi-card {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.13);
@@ -175,14 +187,12 @@
 
     /* 🔍 Floating Filter & Tabs Bar */
     .controls-dock {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      background: #ffffff;
       border-bottom: 1.5px solid #cbd5e1;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
     .filter-row {
       max-width: 1040px; margin: 0 auto;
-      padding: 12px 14px 8px;
+      padding: 10px 14px 7px;
       display: grid; grid-template-columns: 1.4fr 1fr; gap: 9px;
     }
     .search-box { position: relative; }
@@ -192,7 +202,7 @@
     }
     .filter-row input {
       width: 100%;
-      padding: 10px 12px 10px 36px;
+      padding: 9px 12px 9px 36px;
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
       font-size: 0.85rem;
@@ -204,7 +214,7 @@
     }
     .filter-row select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
       font-size: 0.85rem;
@@ -222,7 +232,7 @@
     .status-tabs {
       max-width: 1040px; margin: 0 auto;
       display: flex; gap: 8px;
-      padding: 6px 14px 13px;
+      padding: 5px 14px 11px;
       overflow-x: auto; scrollbar-width: none;
     }
     .status-tabs::-webkit-scrollbar { display: none; }
@@ -274,7 +284,6 @@
       background: #475569;
     }
 
-    /* Distinct Visible Status Card Surfaces */
     .card.in-progress {
       background: linear-gradient(155deg, #fefce8 0%, #fef08a 100%);
       border-color: #eab308;
@@ -347,7 +356,6 @@
       letter-spacing: -0.01em;
     }
 
-    /* 2-Column Structured Info Bento Grid inside Card */
     .info-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -437,7 +445,6 @@
       gap: 8px;
     }
 
-    /* Action Footer */
     .card-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -471,7 +478,6 @@
       opacity: 0.52;
     }
 
-    /* Floating Action Button (+) */
     .fab {
       position: fixed; bottom: 24px; right: 22px;
       width: 60px; height: 60px; border-radius: 20px;
@@ -610,79 +616,81 @@
 
   <!-- ✅ Main Dashboard -->
   <div id="main-app" style="display: none;">
-    <div class="header">
-      <div class="header-inner">
-        <div class="header-top">
-          <div class="brand">
-            <div class="brand-mark">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+    <div class="top-shell" id="top-shell">
+      <div class="header">
+        <div class="header-inner">
+          <div class="header-top">
+            <div class="brand">
+              <div class="brand-mark">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+              </div>
+              <div class="brand-text">
+                <h2>Task Management</h2>
+                <div class="brand-sub">Developed by Arif</div>
+              </div>
             </div>
-            <div class="brand-text">
-              <h2>Task Management</h2>
-              <div class="brand-sub">Developed by Arif</div>
+            <div class="header-actions">
+              <button class="hdr-btn" onclick="openAdminModal()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                Admin
+              </button>
+              <button class="hdr-btn" onclick="fetchData()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                Refresh
+              </button>
             </div>
           </div>
-          <div class="header-actions">
-            <button class="hdr-btn" onclick="openAdminModal()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              Admin
-            </button>
-            <button class="hdr-btn" onclick="fetchData()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-              Refresh
-            </button>
-          </div>
-        </div>
 
-        <div class="role-strip">
-          <div id="user-info-text">👤 Authorized User</div>
-          <span id="role-badge" class="role-badge badge-editor">Approved</span>
-        </div>
+          <div class="role-strip">
+            <div id="user-info-text">👤 Authorized User</div>
+            <span id="role-badge" class="role-badge badge-editor">Approved</span>
+          </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-card" onclick="quickTab('All')">
-            <div class="kpi-num" id="cnt-total" style="color:#ffffff;">0</div>
-            <div class="kpi-lbl">Total</div>
-          </div>
-          <div class="kpi-card k-prog" onclick="quickTab('In Progress')">
-            <div class="kpi-num" id="cnt-prog" style="color:#fde047;">0</div>
-            <div class="kpi-lbl">Prog</div>
-          </div>
-          <div class="kpi-card k-hold" onclick="quickTab('Hold')">
-            <div class="kpi-num" id="cnt-hold" style="color:#e9d5ff;">0</div>
-            <div class="kpi-lbl">Hold</div>
-          </div>
-          <div class="kpi-card k-done" onclick="quickTab('Completed')">
-            <div class="kpi-num" id="cnt-done" style="color:#86efac;">0</div>
-            <div class="kpi-lbl">Done</div>
-          </div>
-          <div class="kpi-card k-todo" onclick="quickTab('To Do')">
-            <div class="kpi-num" id="cnt-pending" style="color:#f1f5f9;">0</div>
-            <div class="kpi-lbl">To-Do</div>
+          <div class="kpi-grid">
+            <div class="kpi-card" onclick="quickTab('All')">
+              <div class="kpi-num" id="cnt-total" style="color:#ffffff;">0</div>
+              <div class="kpi-lbl">Total</div>
+            </div>
+            <div class="kpi-card k-prog" onclick="quickTab('In Progress')">
+              <div class="kpi-num" id="cnt-prog" style="color:#fde047;">0</div>
+              <div class="kpi-lbl">Prog</div>
+            </div>
+            <div class="kpi-card k-hold" onclick="quickTab('Hold')">
+              <div class="kpi-num" id="cnt-hold" style="color:#e9d5ff;">0</div>
+              <div class="kpi-lbl">Hold</div>
+            </div>
+            <div class="kpi-card k-done" onclick="quickTab('Completed')">
+              <div class="kpi-num" id="cnt-done" style="color:#86efac;">0</div>
+              <div class="kpi-lbl">Done</div>
+            </div>
+            <div class="kpi-card k-todo" onclick="quickTab('To Do')">
+              <div class="kpi-num" id="cnt-pending" style="color:#f1f5f9;">0</div>
+              <div class="kpi-lbl">To-Do</div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="controls-dock">
-      <div class="filter-row">
-        <div class="search-box">
-          <span class="search-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          </span>
-          <input type="text" id="search-input" placeholder="Search task, #Sr., priority..." oninput="renderTasks()">
+      <div class="controls-dock">
+        <div class="filter-row">
+          <div class="search-box">
+            <span class="search-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input type="text" id="search-input" placeholder="Search task, #Sr., priority..." oninput="renderTasks()">
+          </div>
+          <select id="unit-filter" onchange="renderTasks()">
+            <option value="">All Units</option>
+          </select>
         </div>
-        <select id="unit-filter" onchange="renderTasks()">
-          <option value="">All Units</option>
-        </select>
-      </div>
 
-      <div class="status-tabs">
-        <div class="tab active" data-tab="All" onclick="setTab('All', this)">All Tasks</div>
-        <div class="tab" data-tab="In Progress" onclick="setTab('In Progress', this)"><span class="dot" style="background:#eab308;"></span>In Progress</div>
-        <div class="tab" data-tab="Hold" onclick="setTab('Hold', this)"><span class="dot" style="background:#9333ea;"></span>Hold</div>
-        <div class="tab" data-tab="To Do" onclick="setTab('To Do', this)"><span class="dot" style="background:#64748b;"></span>To Do</div>
-        <div class="tab" data-tab="Completed" onclick="setTab('Completed', this)"><span class="dot" style="background:#16a34a;"></span>Completed</div>
+        <div class="status-tabs">
+          <div class="tab active" data-tab="All" onclick="setTab('All', this)">All Tasks</div>
+          <div class="tab" data-tab="In Progress" onclick="setTab('In Progress', this)"><span class="dot" style="background:#eab308;"></span>In Progress</div>
+          <div class="tab" data-tab="Hold" onclick="setTab('Hold', this)"><span class="dot" style="background:#9333ea;"></span>Hold</div>
+          <div class="tab" data-tab="To Do" onclick="setTab('To Do', this)"><span class="dot" style="background:#64748b;"></span>To Do</div>
+          <div class="tab" data-tab="Completed" onclick="setTab('Completed', this)"><span class="dot" style="background:#16a34a;"></span>Completed</div>
+        </div>
       </div>
     </div>
 
@@ -854,1356 +862,15 @@
       return val.toString().toLowerCase().trim();
     }
 
-    window.onload = function() {
-      document.getElementById('req-name').value = myName;
-      document.getElementById('req-phone').value = myPhone;
-      fetchData();
-    };
-
-    function showLoader(show) {
-      document.getElementById('loader').style.display = show ? 'flex' : 'none';
-    }
-
-    function callApi(paramsObj, callback) {
-      showLoader(true);
-      const qs = Object.keys(paramsObj).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(paramsObj[k])).join("&");
-      fetch(API_URL + "?" + qs)
-        .then(res => res.json())
-        .catch(err => {
-          if (paramsObj.action !== 'api') {
-            return fetch(API_URL + "?" + qs, { mode: 'no-cors' }).then(() => {
-              if (paramsObj.action === 'requestAccess') {
-                document.getElementById('pending-box').style.display = 'block';
-              }
-              return null;
-            });
-          } else {
-            throw err;
-          }
-        })
-        .then(data => {
-          if (data === null) {
-            setTimeout(fetchData, 1500);
-          } else if (data && data.error) {
-            showLoader(false);
-            alert('Error: ' + data.error);
-          } else if (data && data.tasks) {
-            callback(data);
-          } else {
-            showLoader(false);
-            alert('Apps Script-এ New Version Deploy করা হয়নি!');
-          }
-        })
-        .catch(onError);
-    }
-
-    function fetchData() {
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        showLoader(true);
-        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).getInitialData();
-      } else {
-        callApi({ action: 'api' }, onDataLoaded);
+    function syncHeaderHeight() {
+      const shell = document.getElementById('top-shell');
+      const mainApp = document.getElementById('main-app');
+      if (shell && mainApp && mainApp.style.display !== 'none') {
+        mainApp.style.paddingTop = shell.offsetHeight + 'px';
       }
     }
 
-    function checkMyPermission() {
-      canView = false;
-      isEditor = false;
-      isAdmin = false;
-      const pendingBox = document.getElementById('pending-box');
-      const blockedBox = document.getElementById('blocked-box');
-      const roleBadge = document.getElementById('role-badge');
-      pendingBox.style.display = 'none';
-      blockedBox.style.display = 'none';
-
-      if (myPhone) {
-        if (localStorage.getItem('tms_is_admin') === 'true' && myPhone === ADMIN_SECRET) {
-          canView = true;
-          isEditor = true;
-          isAdmin = true;
-          document.getElementById('user-info-text').innerText = "👑 Admin • Arif";
-          roleBadge.innerText = "Admin";
-          roleBadge.className = "role-badge badge-editor";
-        } else {
-          const target = normEmail(myPhone);
-          const found = allUsers.find(u => normEmail(u.phone) === target);
-          if (found) {
-            myName = found.name;
-            if (found.status === 'Approved') {
-              canView = true;
-              isEditor = true;
-              document.getElementById('user-info-text').innerText = "👤 " + myName + " • " + myPhone;
-              roleBadge.innerText = "Editor";
-              roleBadge.className = "role-badge badge-editor";
-            } else if (found.status === 'Viewer') {
-              canView = true;
-              isEditor = false;
-              document.getElementById('user-info-text').innerText = "👁️ " + myName + " • " + myPhone;
-              roleBadge.innerText = "View Only";
-              roleBadge.className = "role-badge badge-viewer";
-            } else if (found.status === 'Pending') {
-              pendingBox.style.display = 'block';
-            } else if (found.status === 'Blocked') {
-              blockedBox.style.display = 'block';
-            }
-          }
-        }
-      }
-
-      document.getElementById('add-fab').style.display = isEditor ? 'flex' : 'none';
-
-      if (canView) {
-        document.getElementById('lock-screen').style.display = 'none';
-        document.getElementById('main-app').style.display = 'block';
-      } else {
-        document.getElementById('main-app').style.display = 'none';
-        document.getElementById('task-container').innerHTML = '';
-        document.getElementById('lock-screen').style.display = 'flex';
-      }
-    }
-
-    function onDataLoaded(data) {
-      showLoader(false);
-      allTasks = data.tasks || [];
-      allUsers = data.users || [];
-      
-      checkMyPermission();
-      renderAdminUserList();
-
-      if (!canView) return;
-
-      document.getElementById('cnt-total').innerText = data.counts.total;
-      document.getElementById('cnt-prog').innerText = data.counts.inProgress;
-      document.getElementById('cnt-hold').innerText = data.counts.hold;
-      document.getElementById('cnt-done').innerText = data.counts.completed;
-      document.getElementById('cnt-pending').innerText = data.counts.pending;
-      
-      const unitSelect = document.getElementById('unit-filter');
-      const unitDatalist = document.getElementById('unit-list');
-      const prevUnit = unitSelect.value;
-      unitSelect.innerHTML = '<option value="">All Units</option>';
-      unitDatalist.innerHTML = '';
-      
-      (data.units || []).forEach(u => {
-        unitSelect.innerHTML += `<option value="${u}">${u}</option>`;
-        unitDatalist.innerHTML += `<option value="${u}">`;
-      });
-      unitSelect.value = prevUnit;
-
-      const assignSet = new Set();
-      const officerSet = new Set();
-      allTasks.forEach(t => {
-        if (t.assignGroup) assignSet.add(t.assignGroup);
-        if (t.person) officerSet.add(t.person);
-      });
-
-      const assignDatalist = document.getElementById('assign-list');
-      const assignChips = document.getElementById('assign-chips');
-      assignDatalist.innerHTML = '';
-      assignChips.innerHTML = '';
-      Array.from(assignSet).sort().forEach(a => {
-        assignDatalist.innerHTML += `<option value="${a}">`;
-        const safeVal = a.replace(/'/g, "\\'");
-        assignChips.innerHTML += `<span class="chip" onclick="document.getElementById('edit-assign-input').value='${safeVal}'">${a}</span>`;
-      });
-
-      const officerDatalist = document.getElementById('officer-list');
-      officerDatalist.innerHTML = '';
-      Array.from(officerSet).sort().forEach(o => {
-        officerDatalist.innerHTML += `<option value="${o}">`;
-      });
-      
-      renderTasks();
-    }
-
-    function setTab(tab, el) {
-      currentTab = tab;
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      if (el) el.classList.add('active');
-      renderTasks();
-    }
-
-    function quickTab(tab) {
-      const targetEl = document.querySelector(`.tab[data-tab="${tab}"]`);
-      setTab(tab, targetEl);
-    }
-
-    function renderTasks() {
-      if (!canView) return;
-      const search = document.getElementById('search-input').value.toLowerCase();
-      const selectedUnit = document.getElementById('unit-filter').value;
-      const container = document.getElementById('task-container');
-      
-      const filtered = allTasks.filter(t => {
-        const prioStr = (t.priority || 'Normal').toLowerCase();
-        const matchSearch = t.desc.toLowerCase().includes(search) || 
-                            t.person.toLowerCase().includes(search) || 
-                            t.assignGroup.toLowerCase().includes(search) || 
-                            prioStr.includes(search) ||
-                            t.sr.toString().includes(search);
-        const matchUnit = !selectedUnit || t.unit === selectedUnit;
-        const matchTab = (currentTab === 'All') || 
-                         (currentTab === 'To Do' && (t.status === 'To Do' || !t.status)) ||
-                         (t.status === currentTab);
-        return matchSearch && matchUnit && matchTab;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding: 60px 20px; color:#475569; font-weight:700;">🔍 No matching tasks found!</div>';
-        return;
-      }
-
-      const pencilSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
-
-      container.innerHTML = filtered.map(t => {
-        let cardClass = '';
-        let statusClass = 'st-todo';
-        
-        const isTodo = (t.status === 'To Do' || !t.status);
-        const isInProgress = (t.status === 'In Progress');
-        const isHold = (t.status === 'Hold');
-        const isCompleted = (t.status === 'Completed');
-
-        if (isInProgress) { cardClass = 'in-progress'; statusClass = 'st-prog'; }
-        else if (isHold) { cardClass = 'hold'; statusClass = 'st-hold'; }
-        else if (isCompleted) { cardClass = 'completed'; statusClass = 'st-done'; }
-
-        const disableProg = !isEditor || isInProgress || isCompleted;
-        const disableHold = !isEditor || isHold || isCompleted;
-        const disableDone = !isEditor || isCompleted;
-
-        const prioVal = t.priority || 'Normal';
-        let prioClass = 'prio-normal';
-        let prioText = '● Normal';
-        if (prioVal === 'Urgent') { prioClass = 'prio-urgent'; prioText = '🔥 Urgent'; }
-        else if (prioVal === 'High') { prioClass = 'prio-high'; prioText = '▲ High'; }
-        else if (prioVal === 'Medium') { prioClass = 'prio-medium'; prioText = '◆ Medium'; }
-
-        const canEditPrio = (isAdmin && (isTodo || isInProgress || isHold));
-
-        let dateLogs = [];
-        if (t.inProgressDate) dateLogs.push(`<b>In Progress:</b> <span class="mono">${t.inProgressDate.replace(/\n/g, ', ')}</span>`);
-        if (t.holdDate) dateLogs.push(`<b>Hold:</b> <span class="mono">${t.holdDate.replace(/\n/g, ', ')}</span>`);
-        if (t.completedDate) dateLogs.push(`<b>Completed:</b> <span class="mono">${t.completedDate}</span>`);
-
-        const canEditComment = (!isCompleted && isEditor);
-        let commentHtml = '';
-        if (t.comments || canEditComment) {
-          commentHtml = `<div class="comment-box">`;
-          if (t.comments) commentHtml += `<span style="color:#b91c1c; font-weight:700;">💬 ${t.comments}</span>`;
-          else commentHtml += `<span style="color:#64748b; font-size:0.73rem; font-weight:600;">💬 No comments</span>`;
-          if (canEditComment) commentHtml += `<button class="edit-chip note" onclick="openCommentModal(${t.rowIndex})">${pencilSvg} ${t.comments ? 'Edit' : 'Add'}</button>`;
-          commentHtml += `</div>`;
-        }
-
-        const safeAssign = (t.assignGroup || '').replace(/'/g, "\\'");
-
-        return `
-          <div class="card ${cardClass}">
-            <div class="card-inner">
-              <div class="card-header">
-                <div class="card-id-group">
-                  <span class="sr-tag mono">#${t.sr}</span>
-                  <span class="unit-tag">${t.unit || 'General'}</span>
-                </div>
-                <span class="status-pill ${statusClass}">${t.status || 'To Do'}</span>
-              </div>
-
-              <div class="task-title">${t.desc}</div>
-
-              <div class="info-grid">
-                <div class="info-cell">
-                  <span class="info-lbl">Assigned To</span>
-                  <div class="info-val">
-                    <span>${t.assignGroup || 'Unassigned'}</span>
-                    ${(isTodo && isEditor) ? `<button class="edit-chip" onclick="openAssignModal(${t.rowIndex}, '${safeAssign}')">${pencilSvg}</button>` : ''}
-                  </div>
-                </div>
-                <div class="info-cell">
-                  <span class="info-lbl">Priority</span>
-                  <div class="info-val">
-                    <span class="prio-pill ${prioClass}">${prioText}</span>
-                    ${canEditPrio ? `<button class="edit-chip warn" onclick="openPriorityModal(${t.rowIndex})">${pencilSvg}</button>` : ''}
-                  </div>
-                </div>
-                ${t.person ? `
-                <div class="info-cell full">
-                  <span class="info-lbl">Responsible Officer</span>
-                  <div class="info-val"><span>👤 ${t.person}</span></div>
-                </div>` : ''}
-              </div>
-
-              ${dateLogs.length ? `<div class="date-strip">📅 ${dateLogs.join('<br>📅 ')}</div>` : ''}
-              ${commentHtml}
-            </div>
-
-            <div class="card-actions">
-              <button class="act-btn act-prog" ${disableProg ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'In Progress')">▶ In Progress</button>
-              <button class="act-btn act-hold" ${disableHold ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'Hold')">⏸ Hold</button>
-              <button class="act-btn act-done" ${disableDone ? 'disabled' : ''} onclick="changeStatus(${t.rowIndex}, 'Completed')">✔ Complete</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function changeStatus(rowIndex, status) {
-      if (!isEditor) return;
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        showLoader(true);
-        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).updateStatus(rowIndex, status, myPhone);
-      } else {
-        callApi({ action: 'updateStatus', rowIndex: rowIndex, newStatus: status, userPhone: myPhone }, onDataLoaded);
-      }
-    }
-
-    function submitAccessRequest(e) {
-      e.preventDefault();
-      const name = document.getElementById('req-name').value.trim();
-      const email = normEmail(document.getElementById('req-phone').value);
-      myName = name;
-      myPhone = email;
-      localStorage.setItem('tms_user_name', name);
-      localStorage.setItem('tms_user_phone', email);
-      localStorage.removeItem('tms_is_admin');
-
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        showLoader(true);
-        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).requestEditorAccess(name, email);
-      } else {
-        callApi({ action: 'requestAccess', name: name, phone: email }, onDataLoaded);
-      }
-    }
-
-    function openAdminModal() {
-      if (localStorage.getItem('tms_is_admin') === 'true' && myPhone === ADMIN_SECRET) {
-        document.getElementById('admin-pin-input').value = ADMIN_SECRET;
-        document.getElementById('admin-user-list').style.display = 'block';
-        renderAdminUserList();
-      }
-      document.getElementById('admin-modal').style.display = 'flex';
-    }
-    function closeAdminModal() { document.getElementById('admin-modal').style.display = 'none'; }
-
-    function unlockAdminAsEditor() {
-      const pin = document.getElementById('admin-pin-input').value.trim();
-      if (pin !== ADMIN_SECRET) { alert('Invalid Admin PIN!'); return; }
-      myPhone = pin;
-      localStorage.setItem('tms_user_phone', pin);
-      localStorage.setItem('tms_is_admin', 'true');
-      document.getElementById('admin-user-list').style.display = 'block';
-      renderAdminUserList();
-      fetchData();
-    }
-
-    function renderAdminUserList() {
-      const container = document.getElementById('admin-user-list');
-      if (allUsers.length === 0) {
-        container.innerHTML = '<div style="font-size:0.82rem; color:#64748b; text-align:center; padding:12px;">No user requests yet.</div>';
-        return;
-      }
-      container.innerHTML = allUsers.map(u => {
-        const isEdit = (u.status === 'Approved');
-        const isView = (u.status === 'Viewer');
-        const isBlock = (u.status === 'Blocked');
-        
-        let statusLabel = u.status;
-        if (isEdit) statusLabel = "✏️ Edit (Approved)";
-        else if (isView) statusLabel = "👁️ View Only";
-        else if (isBlock) statusLabel = "🚫 Blocked";
-
-        return `
-          <div class="user-row">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <div style="font-weight:800; font-size:0.9rem; color:#0b0f19;">${u.name}</div>
-                <div style="font-size:0.76rem; color:#0284c7; font-weight:600;">${u.phone}</div>
-              </div>
-              <div style="font-size:0.72rem; background:#e2e8f0; padding:4px 9px; border-radius:8px; font-weight:700; color:#1e293b;">
-                ${statusLabel}
-              </div>
-            </div>
-            <div class="role-btn-group">
-              <button class="btn-sm" style="background:${isEdit ? '#15803d' : '#dcfce7'}; color:${isEdit ? '#ffffff' : '#15803d'}; border-color:#86efac;" ${isEdit ? 'disabled' : ''} onclick="adminChangeRole('${u.phone}', 'Approved')">
-                ${isEdit ? '✔ Edit' : '✏️ Edit'}
-              </button>
-              <button class="btn-sm" style="background:${isView ? '#0369a1' : '#e0f2fe'}; color:${isView ? '#ffffff' : '#0369a1'}; border-color:#7dd3fc;" ${isView ? 'disabled' : ''} onclick="adminChangeRole('${u.phone}', 'Viewer')">
-                ${isView ? '✔ View Only' : '👁️ View Only'}
-              </button>
-              <button class="btn-sm" style="background:${isBlock ? '#b91c1c' : '#fee2e2'}; color:${isBlock ? '#ffffff' : '#b91c1c'}; border-color:#fca5a5;" ${isBlock ? 'disabled' : ''} onclick="adminChangeRole('${u.phone}', 'Blocked')">
-                ${isBlock ? '✔ Blocked' : '🚫 Block'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function adminChangeRole(targetEmail, newRole) {
-      const pin = document.getElementById('admin-pin-input').value.trim() || myPhone;
-      if (pin !== ADMIN_SECRET) { alert('Please enter valid Admin PIN first!'); return; }
-
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        showLoader(true);
-        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).adminUpdateUser(pin, targetEmail, newRole);
-      } else {
-        callApi({ action: 'adminUpdateUser', adminPin: pin, targetPhone: targetEmail, newRole: newRole }, onDataLoaded);
-      }
-    }
-
-    function openAssignModal(rowIndex, currentAssign) {
-      document.getElementById('edit-assign-row').value = rowIndex;
-      document.getElementById('edit-assign-input').value = currentAssign;
-      document.getElementById('assign-modal').style.display = 'flex';
-    }
-    function closeAssignModal() { document.getElementById('assign-modal').style.display = 'none'; }
-
-    function submitAssignUpdate(e) {
-      e.preventDefault();
-      const rowIndex = parseInt(document.getElementById('edit-assign-row').value, 10);
-      const newAssign = document.getElementById('edit-assign-input').value;
-      closeAssignModal();
-
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        showLoader(true);
-        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).updateAssign(rowIndex, newAssign, myPhone);
-      } else {
-        callApi({ action: 'updateAssign', rowIndex: rowIndex, newAssign: newAssign, userPhone: myPhone }, onDataLoaded);
-      }
-    }
-
-    function openCommentModal(rowIndex) {
-      const task = allTasks.find(t => t.rowIndex === rowIndex);
-      document.getElementById('edit-comment-row').value = rowIndex;
-      document.getElementById('edit-comment-input').value = task ? (task.comments || '') : '';
-      document.getElementById('comment-modal').style.display = 'flex';
-    }
-    function closeCommentModal() { document.getElementById('comment-modal').style.display = 'none'; }
-
-    function submitCommentUpdate(e) {
-      e.preventDefault();
-      const rowIndex = parseInt(document.getElementById('edit-comment-row').value, 10);
-      const newComment = document.getElementById('edit-comment-input').value;
-      closeCommentModal();
-
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        showLoader(true);
-        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).updateComments(rowIndex, newComment, myPhone);
-      } else {
-        callApi({ action: 'updateComments', rowIndex: rowIndex, newComment: newComment, userPhone: myPhone }, onDataLoaded);
-      }
-    }
-
-    function openPriorityModal(rowIndex) {
-      if (!isAdmin) return;
-      const task = allTasks.find(t => t.rowIndex === rowIndex);
-      document.getElementById('edit-priority-row').value = rowIndex;
-      document.getElementById('edit-priority-input').value = task ? (task.priority || 'Normal') : 'Normal';
-      document.getElementById('priority-modal').style.display = 'flex';
-    }
-    function closePriorityModal() { document.getElementById('priority-modal').style.display = 'none'; }
-
-    function submitPriorityUpdate(e) {
-      e.preventDefault();
-      if (!isAdmin) return;
-      const rowIndex = parseInt(document.getElementById('edit-priority-row').value, 10);
-      const newPriority = document.getElementById('edit-priority-input').value;
-      closePriorityModal();
-
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        showLoader(true);
-        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).updatePriority(rowIndex, newPriority, myPhone);
-      } else {
-        callApi({ action: 'updatePriority', rowIndex: rowIndex, newPriority: newPriority, userPhone: myPhone }, onDataLoaded);
-      }
-    }
-
-    function openModal() { document.getElementById('task-modal').style.display = 'flex'; }
-    function closeModal() { document.getElementById('task-modal').style.display = 'none'; }
-
-    function submitNewTask(e) {
-      e.preventDefault();
-      const form = e.target;
-      const data = {
-        desc: form.desc.value,
-        unit: form.unit.value,
-        priority: form.priority.value,
-        status: form.status.value,
-        person: form.person.value,
-        assignGroup: form.assignGroup.value,
-        comments: form.comments.value
-      };
-      closeModal();
-      
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        showLoader(true);
-        google.script.run.withSuccessHandler(res => { form.reset(); onDataLoaded(res); }).withFailureHandler(onError).addNewTask(data, myPhone);
-      } else {
-        callApi({ action: 'addNewTask', form: JSON.stringify(data), userPhone: myPhone }, res => { form.reset(); onDataLoaded(res); });
-      }
-    }
-
-    function onError(err) {
-      showLoader(false);
-      alert('Error: ' + (err.message || 'Check connection or permission.'));
-    }
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#0b0f19">
-  <title>Task Management System by Arif</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-canvas: #eef2f6;
-      --obsidian: #0b0f19;
-      --slate-900: #0f172a;
-      --slate-700: #334155;
-      --slate-500: #64748b;
-      --accent: #0284c7;
-      --accent-glow: rgba(14, 165, 233, 0.32);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3, .kpi-num {
-      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    body {
-      background-color: var(--bg-canvas);
-      background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
-      background-size: 20px 20px;
-      color: var(--slate-900);
-      padding-bottom: 105px;
-      min-height: 100vh;
-    }
-
-    /* 🔒 Executive Lock Screen */
-    .lock-screen {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 15% 15%, #1e3a8a 0%, #0b0f19 48%, #030712 100%);
-      color: #ffffff;
-      z-index: 250;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .lock-card {
-      background: #ffffff;
-      color: var(--slate-900);
-      width: 100%;
-      max-width: 400px;
-      border-radius: 26px;
-      padding: 32px 24px 26px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
-      text-align: center;
-      animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .lock-emblem {
-      width: 64px; height: 64px;
-      margin: 0 auto 16px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-      border-radius: 20px;
-      display: flex; align-items: center; justify-content: center;
-      color: #ffffff;
-      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
-    }
-    .lock-card h3 { font-size: 1.38rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--obsidian); }
-    .lock-card p { font-size: 0.83rem; color: var(--slate-500); margin-bottom: 22px; line-height: 1.5; font-weight: 500; }
-    .pending-box { display: none; background: #fef9c3; border: 1.5px solid #eab308; color: #713f12; padding: 14px; border-radius: 14px; font-size: 0.83rem; font-weight: 700; margin-bottom: 18px; line-height: 1.5; }
-    .blocked-box { display: none; background: #fee2e2; border: 1.5px solid #ef4444; color: #991b1b; padding: 14px; border-radius: 14px; font-size: 0.83rem; font-weight: 700; margin-bottom: 18px; }
-
-    /* 🏭 Obsidian Command Header */
-    .header {
-      background: linear-gradient(145deg, #0b0f19 0%, #111827 55%, #0f172a 100%);
-      color: #ffffff;
-      padding: 14px 16px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 10px 30px rgba(11, 15, 25, 0.28);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .header-inner { max-width: 1040px; margin: 0 auto; }
-    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      display: flex; align-items: center; justify-content: center;
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
-      flex-shrink: 0;
-    }
-    .brand-text h2 { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-    .brand-sub { font-size: 0.68rem; color: #94a3b8; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-top: 2px; }
-
-    .header-actions { display: flex; gap: 7px; align-items: center; }
-    .hdr-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      padding: 7px 11px;
-      border-radius: 11px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px;
-      transition: all 0.15s ease;
-    }
-    .hdr-btn:active { transform: scale(0.94); background: rgba(255, 255, 255, 0.22); }
-
-    .role-strip {
-      margin-top: 11px;
-      padding: 7px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-    .role-badge {
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-    .badge-editor { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 2px 8px rgba(34, 197, 94, 0.35); }
-    .badge-viewer { background: linear-gradient(135deg, #38bdf8, #0284c7); }
-
-    /* Interactive KPI Bento Strip */
-    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 11px; }
-    .kpi-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 14px;
-      padding: 9px 4px 8px;
-      text-align: center;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .kpi-card:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.16); }
-    .kpi-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: #38bdf8;
-    }
-    .kpi-card.k-prog::before { background: #facc15; }
-    .kpi-card.k-hold::before { background: #c084fc; }
-    .kpi-card.k-done::before { background: #4ade80; }
-    .kpi-card.k-todo::before { background: #cbd5e1; }
-    .kpi-num { font-size: 1.25rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
-    .kpi-lbl { font-size: 0.63rem; color: #cbd5e1; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
-
-    /* 🔍 Floating Filter & Tabs Bar */
-    .controls-dock {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1.5px solid #cbd5e1;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-    }
-    .filter-row {
-      max-width: 1040px; margin: 0 auto;
-      padding: 12px 14px 8px;
-      display: grid; grid-template-columns: 1.4fr 1fr; gap: 9px;
-    }
-    .search-box { position: relative; }
-    .search-icon {
-      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-      color: var(--slate-500); pointer-events: none; display: flex;
-    }
-    .filter-row input {
-      width: 100%;
-      padding: 10px 12px 10px 36px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: #f8fafc;
-      color: var(--slate-900);
-      outline: none;
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-    }
-    .filter-row select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      background: #f8fafc;
-      color: var(--slate-900);
-      outline: none;
-    }
-    .filter-row input:focus, .filter-row select:focus {
-      border-color: var(--accent);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
-    }
-
-    .status-tabs {
-      max-width: 1040px; margin: 0 auto;
-      display: flex; gap: 8px;
-      padding: 6px 14px 13px;
-      overflow-x: auto; scrollbar-width: none;
-    }
-    .status-tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      padding: 7px 14px;
-      border-radius: 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: #f1f5f9;
-      color: var(--slate-700);
-      white-space: nowrap;
-      cursor: pointer;
-      border: 1.5px solid #cbd5e1;
-      display: inline-flex; align-items: center; gap: 6px;
-      transition: all 0.16s ease;
-    }
-    .tab .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .tab.active {
-      background: var(--obsidian);
-      color: #ffffff;
-      border-color: var(--obsidian);
-      box-shadow: 0 4px 12px rgba(11, 15, 25, 0.25);
-    }
-
-    /* 📋 Executive Bento Cards */
-    .task-list {
-      max-width: 1040px; margin: 0 auto;
-      padding: 16px 14px;
-      display: grid; grid-template-columns: 1fr; gap: 16px;
-    }
-    @media (min-width: 740px) {
-      .task-list { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .card {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 16px;
-      border: 1.5px solid #cbd5e1;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-    .card::before {
-      content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 6px;
-      background: #475569;
-    }
-
-    /* Distinct Visible Status Card Surfaces */
-    .card.in-progress {
-      background: linear-gradient(155deg, #fefce8 0%, #fef08a 100%);
-      border-color: #eab308;
-    }
-    .card.in-progress::before { background: #d97706; }
-
-    .card.hold {
-      background: linear-gradient(155deg, #faf5ff 0%, #e9d5ff 100%);
-      border-color: #c084fc;
-    }
-    .card.hold::before { background: #7e22ce; }
-
-    .card.completed {
-      background: linear-gradient(155deg, #f0fdf4 0%, #bbf7d0 100%);
-      border-color: #4ade80;
-    }
-    .card.completed::before { background: #15803d; }
-
-    .card-inner { padding-left: 4px; }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 11px;
-    }
-    .card-id-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .sr-tag {
-      background: var(--obsidian);
-      color: #ffffff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 9px;
-      box-shadow: 0 2px 6px rgba(11, 15, 25, 0.22);
-    }
-    .unit-tag {
-      background: #ffffff;
-      color: #0369a1;
-      border: 1.5px solid #7dd3fc;
-      font-size: 0.73rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 9px;
-    }
-
-    .status-pill {
-      font-size: 0.71rem;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 20px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      display: inline-flex; align-items: center; gap: 5px;
-      white-space: nowrap;
-    }
-    .status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .st-prog { background: #b45309; color: #ffffff; }
-    .st-hold { background: #7e22ce; color: #ffffff; }
-    .st-done { background: #15803d; color: #ffffff; }
-    .st-todo { background: #475569; color: #ffffff; }
-
-    .task-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--obsidian);
-      margin-bottom: 13px;
-      letter-spacing: -0.01em;
-    }
-
-    /* 2-Column Structured Info Bento Grid inside Card */
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-    .info-cell {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(15, 23, 42, 0.13);
-      border-radius: 12px;
-      padding: 7px 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 3px;
-    }
-    .info-cell.full { grid-column: 1 / -1; }
-    .info-lbl {
-      font-size: 0.62rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--slate-500);
-    }
-    .info-val {
-      font-size: 0.79rem;
-      font-weight: 700;
-      color: var(--obsidian);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .prio-pill {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
-    .prio-urgent { background: #dc2626; color: #ffffff; box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3); }
-    .prio-high { background: #ea580c; color: #ffffff; }
-    .prio-medium { background: #0284c7; color: #ffffff; }
-    .prio-normal { background: #e2e8f0; color: #334155; }
-
-    .edit-chip {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: #0369a1;
-      border-radius: 7px;
-      padding: 2px 7px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex; align-items: center; gap: 3px;
-    }
-    .edit-chip:active { transform: scale(0.92); background: #e0f2fe; }
-    .edit-chip.warn { color: #b91c1c; background: #fef2f2; border-color: #fca5a5; }
-    .edit-chip.note { color: #c2410c; background: #fff7ed; border-color: #fdba74; }
-
-    .date-strip {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      border-left: 3.5px solid #475569;
-      border-radius: 11px;
-      padding: 7px 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 10px;
-      line-height: 1.6;
-    }
-
-    .comment-box {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(220, 38, 38, 0.22);
-      border-left: 3.5px solid #ef4444;
-      border-radius: 11px;
-      padding: 7px 10px;
-      font-size: 0.76rem;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    /* Action Footer */
-    .card-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding-top: 12px;
-      padding-left: 4px;
-      border-top: 1.5px solid rgba(15, 23, 42, 0.1);
-      margin-top: auto;
-    }
-    .act-btn {
-      padding: 10px 4px;
-      border-radius: 11px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      background: #ffffff;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
-      transition: transform 0.12s ease;
-    }
-    .act-btn:active:not(:disabled) { transform: scale(0.95); }
-    .act-prog { color: #b45309; border: 2px solid #f59e0b; }
-    .act-hold { color: #6b21a8; border: 2px solid #9333ea; }
-    .act-done { color: #15803d; border: 2px solid #22c55e; }
-    .act-btn:disabled {
-      background: rgba(255, 255, 255, 0.48);
-      color: #64748b;
-      border: 1.5px dashed #94a3b8;
-      cursor: not-allowed;
-      box-shadow: none;
-      opacity: 0.52;
-    }
-
-    /* Floating Action Button (+) */
-    .fab {
-      position: fixed; bottom: 24px; right: 22px;
-      width: 60px; height: 60px; border-radius: 20px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-      color: #ffffff;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.48);
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      cursor: pointer; z-index: 150;
-      transition: transform 0.15s ease;
-    }
-    .fab:active { transform: scale(0.92); }
-
-    /* 📱 Bottom Sheet Modals */
-    .modal {
-      display: none; position: fixed; inset: 0;
-      background: rgba(11, 15, 25, 0.72);
-      backdrop-filter: blur(5px);
-      z-index: 300;
-      align-items: flex-end; justify-content: center;
-    }
-    .modal-content {
-      background: #ffffff;
-      width: 100%; max-width: 520px;
-      border-radius: 26px 26px 0 0;
-      padding: 14px 22px 26px;
-      max-height: 88vh; overflow-y: auto;
-      box-shadow: 0 -15px 40px rgba(0, 0, 0, 0.32);
-      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @media (min-width: 600px) {
-      .modal { align-items: center; padding: 20px; }
-      .modal-content { border-radius: 26px; }
-    }
-    .sheet-bar { width: 44px; height: 5px; background: #cbd5e1; border-radius: 4px; margin: 0 auto 16px; }
-    .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .modal-hdr h3 { font-size: 1.15rem; font-weight: 700; color: var(--obsidian); }
-    .modal-x {
-      width: 32px; height: 32px; border-radius: 10px; background: #f1f5f9;
-      border: 1px solid #cbd5e1; color: var(--slate-700);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; cursor: pointer;
-    }
-
-    .form-group { margin-bottom: 14px; text-align: left; }
-    .form-group label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--slate-700); margin-bottom: 5px; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 12px;
-      font-size: 0.91rem; font-weight: 600; color: var(--obsidian); background: #f8fafc; outline: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--accent); background: #ffffff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-    }
-
-    .btn-submit {
-      width: 100%; padding: 13px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-      color: #ffffff; border: none; border-radius: 13px;
-      font-size: 0.96rem; font-weight: 700; margin-top: 8px; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
-      transition: transform 0.12s ease;
-    }
-    .btn-submit:active { transform: scale(0.98); }
-
-    .chip-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .chip { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 20px; padding: 6px 13px; font-size: 0.76rem; font-weight: 700; color: var(--slate-700); cursor: pointer; }
-    .chip:active { background: var(--accent); color: white; border-color: var(--accent); }
-
-    .user-row { display: flex; flex-direction: column; gap: 9px; padding: 13px; border: 1.5px solid #cbd5e1; border-radius: 14px; margin-bottom: 10px; background: #f8fafc; }
-    .role-btn-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-    .btn-sm { padding: 8px 6px; border-radius: 9px; font-size: 0.73rem; font-weight: 800; cursor: pointer; text-align: center; border: 1px solid transparent; }
-    .btn-sm:disabled { opacity: 1; cursor: default; box-shadow: inset 0 0 0 2px var(--obsidian); }
-
-    /* 🔄 Animated Loader */
-    .loading-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(11, 15, 25, 0.8);
-      backdrop-filter: blur(5px);
-      color: white; z-index: 400;
-      flex-direction: column; gap: 14px;
-      justify-content: center; align-items: center;
-      font-weight: 700; font-size: 0.94rem;
-    }
-    .spinner {
-      width: 42px; height: 42px;
-      border: 4px solid rgba(255, 255, 255, 0.2);
-      border-top-color: #38bdf8;
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes slideUp { from { transform: translateY(35px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    @keyframes fadeUp { from { transform: translateY(15px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-  </style>
-</head>
-<body>
-
-  <!-- 🔒 Lock Screen -->
-  <div class="lock-screen" id="lock-screen">
-    <div class="lock-card">
-      <div class="lock-emblem">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-      </div>
-      <h3>Task Management System</h3>
-      <p>Restricted Workspace. Sign in with an Admin-approved email address to access live plant tasks.</p>
-
-      <div class="pending-box" id="pending-box">
-        ✅ Request Sent Successfully!<br>
-        ⏳ Waiting for Admin approval.<br>
-        <button type="button" onclick="fetchData()" style="margin-top:10px; padding:8px 16px; background:#ca8a04; color:white; border:none; border-radius:9px; font-weight:700; cursor:pointer;">🔄 Check Approval Status</button>
-      </div>
-
-      <div class="blocked-box" id="blocked-box">
-        🚫 Your access has been restricted by Admin.
-      </div>
-
-      <form id="access-req-form" onsubmit="submitAccessRequest(event)">
-        <div class="form-group">
-          <label>Your Name</label>
-          <input type="text" id="req-name" required placeholder="Type your name.........">
-        </div>
-        <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" id="req-phone" required placeholder="e.g. example@gmail.com">
-        </div>
-        <button type="submit" class="btn-submit">Request Access / Login</button>
-      </form>
-
-      <div style="margin-top: 18px; border-top: 1.5px solid #e2e8f0; padding-top: 14px;">
-        <span style="font-size: 0.82rem; color: #334155; cursor: pointer; font-weight: 800;" onclick="openAdminModal()">👑 Admin Login</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ✅ Main Dashboard -->
-  <div id="main-app" style="display: none;">
-    <div class="header">
-      <div class="header-inner">
-        <div class="header-top">
-          <div class="brand">
-            <div class="brand-mark">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-            </div>
-            <div class="brand-text">
-              <h2>Task Management</h2>
-              <div class="brand-sub">Developed by Arif</div>
-            </div>
-          </div>
-          <div class="header-actions">
-            <button class="hdr-btn" onclick="openAdminModal()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              Admin
-            </button>
-            <button class="hdr-btn" onclick="fetchData()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-              Refresh
-            </button>
-          </div>
-        </div>
-
-        <div class="role-strip">
-          <div id="user-info-text">👤 Authorized User</div>
-          <span id="role-badge" class="role-badge badge-editor">Approved</span>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card" onclick="quickTab('All')">
-            <div class="kpi-num" id="cnt-total" style="color:#ffffff;">0</div>
-            <div class="kpi-lbl">Total</div>
-          </div>
-          <div class="kpi-card k-prog" onclick="quickTab('In Progress')">
-            <div class="kpi-num" id="cnt-prog" style="color:#fde047;">0</div>
-            <div class="kpi-lbl">Prog</div>
-          </div>
-          <div class="kpi-card k-hold" onclick="quickTab('Hold')">
-            <div class="kpi-num" id="cnt-hold" style="color:#e9d5ff;">0</div>
-            <div class="kpi-lbl">Hold</div>
-          </div>
-          <div class="kpi-card k-done" onclick="quickTab('Completed')">
-            <div class="kpi-num" id="cnt-done" style="color:#86efac;">0</div>
-            <div class="kpi-lbl">Done</div>
-          </div>
-          <div class="kpi-card k-todo" onclick="quickTab('To Do')">
-            <div class="kpi-num" id="cnt-pending" style="color:#f1f5f9;">0</div>
-            <div class="kpi-lbl">To-Do</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="controls-dock">
-      <div class="filter-row">
-        <div class="search-box">
-          <span class="search-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          </span>
-          <input type="text" id="search-input" placeholder="Search task, #Sr., priority..." oninput="renderTasks()">
-        </div>
-        <select id="unit-filter" onchange="renderTasks()">
-          <option value="">All Units</option>
-        </select>
-      </div>
-
-      <div class="status-tabs">
-        <div class="tab active" data-tab="All" onclick="setTab('All', this)">All Tasks</div>
-        <div class="tab" data-tab="In Progress" onclick="setTab('In Progress', this)"><span class="dot" style="background:#eab308;"></span>In Progress</div>
-        <div class="tab" data-tab="Hold" onclick="setTab('Hold', this)"><span class="dot" style="background:#9333ea;"></span>Hold</div>
-        <div class="tab" data-tab="To Do" onclick="setTab('To Do', this)"><span class="dot" style="background:#64748b;"></span>To Do</div>
-        <div class="tab" data-tab="Completed" onclick="setTab('Completed', this)"><span class="dot" style="background:#16a34a;"></span>Completed</div>
-      </div>
-    </div>
-
-    <div class="task-list" id="task-container"></div>
-
-    <div class="fab" id="add-fab" onclick="openModal()">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-    </div>
-  </div>
-
-  <!-- Admin Approval Modal -->
-  <div class="modal" id="admin-modal" onclick="if(event.target===this)closeAdminModal()">
-    <div class="modal-content">
-      <div class="sheet-bar"></div>
-      <div class="modal-hdr">
-        <h3>👑 Admin Permission Control</h3>
-        <span class="modal-x" onclick="closeAdminModal()">✕</span>
-      </div>
-      <div class="form-group" id="admin-pin-box">
-        <label>Enter Admin PIN</label>
-        <div style="display:flex; gap:8px;">
-          <input type="password" id="admin-pin-input" placeholder="Enter Admin PIN">
-          <button type="button" class="btn-submit" style="margin-top:0; width:auto; padding:0 20px;" onclick="unlockAdminAsEditor()">Unlock</button>
-        </div>
-      </div>
-      <div id="admin-user-list" style="margin-top:14px; display:none;"></div>
-    </div>
-  </div>
-
-  <!-- Add New Task Modal -->
-  <div class="modal" id="task-modal" onclick="if(event.target===this)closeModal()">
-    <div class="modal-content">
-      <div class="sheet-bar"></div>
-      <div class="modal-hdr">
-        <h3>➕ Add New Task</h3>
-        <span class="modal-x" onclick="closeModal()">✕</span>
-      </div>
-      <form id="new-task-form" onsubmit="submitNewTask(event)">
-        <div class="form-group">
-          <label>Work Description</label>
-          <textarea name="desc" rows="3" required placeholder="Write detailed work description..."></textarea>
-        </div>
-        <div class="form-group">
-          <label>Unit</label>
-          <input type="text" name="unit" list="unit-list" required placeholder="e.g. Adhesive, Brine, H2O2 Unit...">
-          <datalist id="unit-list"></datalist>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <div class="form-group">
-            <label>Priority</label>
-            <select name="priority">
-              <option value="Normal" selected>Normal</option>
-              <option value="Medium">Medium</option>
-              <option value="High">High</option>
-              <option value="Urgent">Urgent</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Status</label>
-            <select name="status">
-              <option value="To Do">To Do</option>
-              <option value="In Progress">In Progress</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Responsible Person</label>
-          <input type="text" name="person" list="officer-list" placeholder="Officer Name">
-          <datalist id="officer-list"></datalist>
-        </div>
-        <div class="form-group">
-          <label>Assign Group</label>
-          <input type="text" name="assignGroup" list="assign-list" placeholder="e.g. Mohiuddin, Sumon, Lablu...">
-          <datalist id="assign-list"></datalist>
-        </div>
-        <div class="form-group">
-          <label>Comments</label>
-          <input type="text" name="comments" placeholder="Optional notes...">
-        </div>
-        <button type="submit" class="btn-submit">Save Task</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Edit Assign Group Modal -->
-  <div class="modal" id="assign-modal" onclick="if(event.target===this)closeAssignModal()">
-    <div class="modal-content">
-      <div class="sheet-bar"></div>
-      <div class="modal-hdr">
-        <h3>👷 Edit Assign Group</h3>
-        <span class="modal-x" onclick="closeAssignModal()">✕</span>
-      </div>
-      <form onsubmit="submitAssignUpdate(event)">
-        <input type="hidden" id="edit-assign-row">
-        <div class="form-group">
-          <label>Select or Type Assign Group</label>
-          <input type="text" id="edit-assign-input" list="assign-list" required placeholder="e.g. Mohiuddin, Sumon, Lablu...">
-          <div class="chip-list" id="assign-chips"></div>
-        </div>
-        <button type="submit" class="btn-submit">Update Assign</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Edit Comments Modal -->
-  <div class="modal" id="comment-modal" onclick="if(event.target===this)closeCommentModal()">
-    <div class="modal-content">
-      <div class="sheet-bar"></div>
-      <div class="modal-hdr">
-        <h3>💬 Edit Comments</h3>
-        <span class="modal-x" onclick="closeCommentModal()">✕</span>
-      </div>
-      <form onsubmit="submitCommentUpdate(event)">
-        <input type="hidden" id="edit-comment-row">
-        <div class="form-group">
-          <label>Comments / Notes</label>
-          <textarea id="edit-comment-input" rows="3" placeholder="Write comments or notes..."></textarea>
-        </div>
-        <button type="submit" class="btn-submit">Update Comment</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Edit Priority Modal (Admin Only) -->
-  <div class="modal" id="priority-modal" onclick="if(event.target===this)closePriorityModal()">
-    <div class="modal-content">
-      <div class="sheet-bar"></div>
-      <div class="modal-hdr">
-        <h3>⚡ Edit Task Priority (Admin Only)</h3>
-        <span class="modal-x" onclick="closePriorityModal()">✕</span>
-      </div>
-      <form onsubmit="submitPriorityUpdate(event)">
-        <input type="hidden" id="edit-priority-row">
-        <div class="form-group">
-          <label>Select Priority</label>
-          <select id="edit-priority-input">
-            <option value="Urgent">🔥 Urgent</option>
-            <option value="High">▲ High</option>
-            <option value="Medium">◆ Medium</option>
-            <option value="Normal">● Normal</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-submit">Update Priority</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Loader -->
-  <div class="loading-overlay" id="loader">
-    <div class="spinner"></div>
-    <div>Syncing with Google Sheet...</div>
-  </div>
-
-  <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbyuBzd3SIWpXY8pPfOe_zs6dcEAC9c4TEJERSdNY5L1aShUEqSP1E28DYTEe4LyHB6B/exec";
-    const ADMIN_SECRET = "12787";
-    
-    let allTasks = [];
-    let allUsers = [];
-    let currentTab = 'All';
-    let myPhone = localStorage.getItem('tms_user_phone') || '';
-    let myName = localStorage.getItem('tms_user_name') || '';
-    let canView = false;
-    let isEditor = false;
-    let isAdmin = false;
-
-    function normEmail(val) {
-      if (!val) return "";
-      return val.toString().toLowerCase().trim();
-    }
+    window.addEventListener('resize', syncHeaderHeight);
 
     window.onload = function() {
       document.getElementById('req-name').value = myName;
@@ -2306,6 +973,7 @@
       if (canView) {
         document.getElementById('lock-screen').style.display = 'none';
         document.getElementById('main-app').style.display = 'block';
+        setTimeout(syncHeaderHeight, 20);
       } else {
         document.getElementById('main-app').style.display = 'none';
         document.getElementById('task-container').innerHTML = '';
@@ -2365,6 +1033,7 @@
       });
       
       renderTasks();
+      syncHeaderHeight();
     }
 
     function setTab(tab, el) {
