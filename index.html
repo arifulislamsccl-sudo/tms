@@ -34,13 +34,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .kpi-num {
-      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
+    h1, h2, h3, .kpi-num { font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
 
     body {
       background-color: var(--bg-canvas);
@@ -51,133 +46,49 @@
       min-height: 100vh;
     }
 
-    /* 🔒 Executive Lock Screen */
     .lock-screen {
-      display: none;
-      position: fixed;
-      inset: 0;
+      display: none; position: fixed; inset: 0;
       background: radial-gradient(circle at 15% 15%, #1e3a8a 0%, #0b0f19 48%, #030712 100%);
-      color: #ffffff;
-      z-index: 250;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
+      color: #ffffff; z-index: 250; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
     }
     .lock-card {
-      background: #ffffff;
-      color: var(--slate-900);
-      width: 100%;
-      max-width: 400px;
-      border-radius: 26px;
-      padding: 32px 24px 26px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
-      text-align: center;
-      animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      background: #ffffff; color: var(--slate-900); width: 100%; max-width: 400px;
+      border-radius: 26px; padding: 32px 24px 26px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+      text-align: center; animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .lock-emblem {
-      width: 64px; height: 64px;
-      margin: 0 auto 16px;
+      width: 64px; height: 64px; margin: 0 auto 16px;
       background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-      border-radius: 20px;
-      display: flex; align-items: center; justify-content: center;
-      color: #ffffff;
-      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+      border-radius: 20px; display: flex; align-items: center; justify-content: center;
+      color: #ffffff; box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
     }
     .lock-card h3 { font-size: 1.38rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--obsidian); }
     .lock-card p { font-size: 0.83rem; color: var(--slate-500); margin-bottom: 22px; line-height: 1.5; font-weight: 500; }
     .pending-box { display: none; background: #fef9c3; border: 1.5px solid #eab308; color: #713f12; padding: 14px; border-radius: 14px; font-size: 0.83rem; font-weight: 700; margin-bottom: 18px; line-height: 1.5; }
     .blocked-box { display: none; background: #fee2e2; border: 1.5px solid #ef4444; color: #991b1b; padding: 14px; border-radius: 14px; font-size: 0.83rem; font-weight: 700; margin-bottom: 18px; }
 
-    /* 📌 Fixed Top Shell */
-    .top-shell {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      box-shadow: 0 6px 24px rgba(11, 15, 25, 0.14);
-    }
-
-    /* 🏭 Obsidian Command Header */
-    .header {
-      background: linear-gradient(145deg, #0b0f19 0%, #111827 55%, #0f172a 100%);
-      color: #ffffff;
-      padding: 14px 16px 15px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
+    .top-shell { position: fixed; top: 0; left: 0; right: 0; z-index: 100; box-shadow: 0 6px 24px rgba(11, 15, 25, 0.14); }
+    .header { background: linear-gradient(145deg, #0b0f19 0%, #111827 55%, #0f172a 100%); color: #ffffff; padding: 14px 16px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
     .header-inner { max-width: 1040px; margin: 0 auto; }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      display: flex; align-items: center; justify-content: center;
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
-      flex-shrink: 0;
-    }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #38bdf8, #0284c7); display: flex; align-items: center; justify-content: center; color: #ffffff; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4); flex-shrink: 0; }
     .brand-text h2 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
     .brand-sub { font-size: 0.73rem; color: #cbd5e1; font-weight: 600; letter-spacing: 0.01em; margin-top: 2px; }
 
     .header-actions { display: flex; gap: 7px; align-items: center; }
-    .hdr-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      padding: 7px 11px;
-      border-radius: 11px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px;
-      transition: all 0.15s ease;
-    }
+    .hdr-btn { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); color: #ffffff; padding: 7px 11px; border-radius: 11px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s ease; }
     .hdr-btn:active { transform: scale(0.94); background: rgba(255, 255, 255, 0.22); }
 
-    .role-strip {
-      margin-top: 10px;
-      padding: 7px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-    .role-badge {
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
+    .role-strip { margin-top: 10px; padding: 7px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; font-weight: 600; color: #e2e8f0; }
+    .role-badge { padding: 3px 10px; border-radius: 20px; font-size: 0.68rem; font-weight: 800; color: #ffffff; letter-spacing: 0.03em; text-transform: uppercase; }
     .badge-editor { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 2px 8px rgba(34, 197, 94, 0.35); }
     .badge-viewer { background: linear-gradient(135deg, #38bdf8, #0284c7); }
 
-    /* Interactive KPI Bento Strip */
     .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 10px; }
-    .kpi-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 14px;
-      padding: 9px 4px 8px;
-      text-align: center;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
+    .kpi-card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 14px; padding: 9px 4px 8px; text-align: center; cursor: pointer; position: relative; overflow: hidden; transition: transform 0.12s ease, background 0.15s ease; }
     .kpi-card:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.16); }
-    .kpi-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: #38bdf8;
-    }
+    .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: #38bdf8; }
     .kpi-card.k-prog::before { background: #facc15; }
     .kpi-card.k-hold::before { background: #c084fc; }
     .kpi-card.k-done::before { background: #4ade80; }
@@ -185,384 +96,105 @@
     .kpi-num { font-size: 1.25rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
     .kpi-lbl { font-size: 0.63rem; color: #cbd5e1; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
 
-    /* 🔍 Floating Filter & Tabs Bar */
-    .controls-dock {
-      background: #ffffff;
-      border-bottom: 1.5px solid #cbd5e1;
-    }
-    .filter-row {
-      max-width: 1040px; margin: 0 auto;
-      padding: 10px 14px 7px;
-      display: grid; grid-template-columns: 1.4fr 1fr; gap: 9px;
-    }
+    .controls-dock { background: #ffffff; border-bottom: 1.5px solid #cbd5e1; }
+    .filter-row { max-width: 1040px; margin: 0 auto; padding: 10px 14px 7px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 9px; }
     .search-box { position: relative; }
-    .search-icon {
-      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-      color: var(--slate-500); pointer-events: none; display: flex;
-    }
-    .filter-row input {
-      width: 100%;
-      padding: 9px 12px 9px 36px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: #f8fafc;
-      color: var(--slate-900);
-      outline: none;
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-    }
-    .filter-row select {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      background: #f8fafc;
-      color: var(--slate-900);
-      outline: none;
-    }
-    .filter-row input:focus, .filter-row select:focus {
-      border-color: var(--accent);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
-    }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--slate-500); pointer-events: none; display: flex; }
+    .filter-row input { width: 100%; padding: 9px 12px 9px 36px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 0.85rem; font-weight: 600; background: #f8fafc; color: var(--slate-900); outline: none; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+    .filter-row select { width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 0.85rem; font-weight: 700; background: #f8fafc; color: var(--slate-900); outline: none; }
+    .filter-row input:focus, .filter-row select:focus { border-color: var(--accent); background: #ffffff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14); }
 
-    .status-tabs {
-      max-width: 1040px; margin: 0 auto;
-      display: flex; gap: 8px;
-      padding: 5px 14px 11px;
-      overflow-x: auto; scrollbar-width: none;
-    }
+    .status-tabs { max-width: 1040px; margin: 0 auto; display: flex; gap: 8px; padding: 5px 14px 11px; overflow-x: auto; scrollbar-width: none; }
     .status-tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      padding: 7px 14px;
-      border-radius: 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: #f1f5f9;
-      color: var(--slate-700);
-      white-space: nowrap;
-      cursor: pointer;
-      border: 1.5px solid #cbd5e1;
-      display: inline-flex; align-items: center; gap: 6px;
-      transition: all 0.16s ease;
-    }
+    .tab { padding: 7px 14px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; background: #f1f5f9; color: var(--slate-700); white-space: nowrap; cursor: pointer; border: 1.5px solid #cbd5e1; display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s ease; }
     .tab .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .tab.active {
-      background: var(--obsidian);
-      color: #ffffff;
-      border-color: var(--obsidian);
-      box-shadow: 0 4px 12px rgba(11, 15, 25, 0.25);
-    }
+    .tab.active { background: var(--obsidian); color: #ffffff; border-color: var(--obsidian); box-shadow: 0 4px 12px rgba(11, 15, 25, 0.25); }
 
-    /* 📋 Executive Bento Cards */
-    .task-list {
-      max-width: 1040px; margin: 0 auto;
-      padding: 16px 14px;
-      display: grid; grid-template-columns: 1fr; gap: 16px;
-    }
-    @media (min-width: 740px) {
-      .task-list { grid-template-columns: repeat(2, 1fr); }
-    }
+    .task-list { max-width: 1040px; margin: 0 auto; padding: 16px 14px; display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 740px) { .task-list { grid-template-columns: repeat(2, 1fr); } }
 
-    .card {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 16px;
-      border: 1.5px solid #cbd5e1;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-    .card::before {
-      content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 6px;
-      background: #475569;
-    }
-
-    .card.in-progress {
-      background: linear-gradient(155deg, #fefce8 0%, #fef08a 100%);
-      border-color: #eab308;
-    }
+    .card { background: #ffffff; border-radius: 20px; padding: 16px; border: 1.5px solid #cbd5e1; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+    .card::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 6px; background: #475569; }
+    .card.in-progress { background: linear-gradient(155deg, #fefce8 0%, #fef08a 100%); border-color: #eab308; }
     .card.in-progress::before { background: #d97706; }
-
-    .card.hold {
-      background: linear-gradient(155deg, #faf5ff 0%, #e9d5ff 100%);
-      border-color: #c084fc;
-    }
+    .card.hold { background: linear-gradient(155deg, #faf5ff 0%, #e9d5ff 100%); border-color: #c084fc; }
     .card.hold::before { background: #7e22ce; }
-
-    .card.completed {
-      background: linear-gradient(155deg, #f0fdf4 0%, #bbf7d0 100%);
-      border-color: #4ade80;
-    }
+    .card.completed { background: linear-gradient(155deg, #f0fdf4 0%, #bbf7d0 100%); border-color: #4ade80; }
     .card.completed::before { background: #15803d; }
 
     .card-inner { padding-left: 4px; }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 11px;
-    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 11px; }
     .card-id-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .sr-tag {
-      background: var(--obsidian);
-      color: #ffffff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 9px;
-      box-shadow: 0 2px 6px rgba(11, 15, 25, 0.22);
-    }
-    .unit-tag {
-      background: #ffffff;
-      color: #0369a1;
-      border: 1.5px solid #7dd3fc;
-      font-size: 0.73rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 9px;
-    }
+    .sr-tag { background: var(--obsidian); color: #ffffff; font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 9px; box-shadow: 0 2px 6px rgba(11, 15, 25, 0.22); }
+    .unit-tag { background: #ffffff; color: #0369a1; border: 1.5px solid #7dd3fc; font-size: 0.73rem; font-weight: 800; padding: 3px 9px; border-radius: 9px; }
 
     .card-right-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .status-pill {
-      font-size: 0.69rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 20px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      display: inline-flex; align-items: center; gap: 5px;
-      white-space: nowrap;
-    }
+    .status-pill { font-size: 0.69rem; font-weight: 800; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.03em; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .st-prog { background: #b45309; color: #ffffff; }
     .st-hold { background: #7e22ce; color: #ffffff; }
     .st-done { background: #15803d; color: #ffffff; }
     .st-todo { background: #475569; color: #ffffff; }
 
-    /* Small Share Button */
+    /* Share Button (Active vs Locked vs Pending) */
     .share-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: #ffffff;
-      border: 1.5px solid #22c55e;
-      color: #15803d;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 2px 5px rgba(21, 128, 61, 0.14);
-      flex-shrink: 0;
-      transition: transform 0.12s ease, background 0.15s ease;
+      width: 28px; height: 28px; border-radius: 9px;
+      background: #ffffff; border: 1.5px solid #22c55e; color: #15803d;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 2px 5px rgba(21, 128, 61, 0.14);
+      flex-shrink: 0; transition: transform 0.12s ease, background 0.15s ease;
     }
-    .share-btn:active {
-      transform: scale(0.9);
-      background: #dcfce7;
-    }
+    .share-btn:active { transform: scale(0.9); background: #dcfce7; }
+    .share-btn.locked { border-color: #94a3b8; color: #64748b; background: rgba(255,255,255,0.8); box-shadow: none; }
+    .share-btn.pending { border-color: #f59e0b; color: #b45309; background: #fef3c7; }
 
-    .task-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--obsidian);
-      margin-bottom: 13px;
-      letter-spacing: -0.01em;
-    }
+    .task-title { font-size: 0.98rem; font-weight: 700; line-height: 1.5; color: var(--obsidian); margin-bottom: 13px; letter-spacing: -0.01em; }
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-    .info-cell {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(15, 23, 42, 0.13);
-      border-radius: 12px;
-      padding: 7px 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 3px;
-    }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+    .info-cell { background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(15, 23, 42, 0.13); border-radius: 12px; padding: 7px 10px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
     .info-cell.full { grid-column: 1 / -1; }
-    .info-lbl {
-      font-size: 0.62rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--slate-500);
-    }
-    .info-val {
-      font-size: 0.79rem;
-      font-weight: 700;
-      color: var(--obsidian);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .info-lbl { font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-500); }
+    .info-val { font-size: 0.79rem; font-weight: 700; color: var(--obsidian); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 
-    .prio-pill {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
+    .prio-pill { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; }
     .prio-urgent { background: #dc2626; color: #ffffff; box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3); }
     .prio-high { background: #ea580c; color: #ffffff; }
     .prio-medium { background: #0284c7; color: #ffffff; }
     .prio-normal { background: #e2e8f0; color: #334155; }
 
-    .edit-chip {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: #0369a1;
-      border-radius: 7px;
-      padding: 2px 7px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex; align-items: center; gap: 3px;
-    }
+    .edit-chip { background: #f1f5f9; border: 1px solid #cbd5e1; color: #0369a1; border-radius: 7px; padding: 2px 7px; font-size: 0.68rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; }
     .edit-chip:active { transform: scale(0.92); background: #e0f2fe; }
     .edit-chip.warn { color: #b91c1c; background: #fef2f2; border-color: #fca5a5; }
     .edit-chip.note { color: #c2410c; background: #fff7ed; border-color: #fdba74; }
 
-    .date-strip {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      border-left: 3.5px solid #475569;
-      border-radius: 11px;
-      padding: 7px 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 10px;
-      line-height: 1.6;
-    }
+    .date-strip { background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(15, 23, 42, 0.12); border-left: 3.5px solid #475569; border-radius: 11px; padding: 7px 10px; font-size: 0.72rem; font-weight: 600; color: #1e293b; margin-bottom: 10px; line-height: 1.6; }
+    .comment-box { background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(220, 38, 38, 0.22); border-left: 3.5px solid #ef4444; border-radius: 11px; padding: 7px 10px; font-size: 0.76rem; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    .comment-box {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(220, 38, 38, 0.22);
-      border-left: 3.5px solid #ef4444;
-      border-radius: 11px;
-      padding: 7px 10px;
-      font-size: 0.76rem;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding-top: 12px;
-      padding-left: 4px;
-      border-top: 1.5px solid rgba(15, 23, 42, 0.1);
-      margin-top: auto;
-    }
-    .act-btn {
-      padding: 10px 4px;
-      border-radius: 11px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      background: #ffffff;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
-      transition: transform 0.12s ease;
-    }
+    .card-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 12px; padding-left: 4px; border-top: 1.5px solid rgba(15, 23, 42, 0.1); margin-top: auto; }
+    .act-btn { padding: 10px 4px; border-radius: 11px; font-size: 0.75rem; font-weight: 800; cursor: pointer; text-align: center; background: #ffffff; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08); transition: transform 0.12s ease; }
     .act-btn:active:not(:disabled) { transform: scale(0.95); }
     .act-prog { color: #b45309; border: 2px solid #f59e0b; }
     .act-hold { color: #6b21a8; border: 2px solid #9333ea; }
     .act-done { color: #15803d; border: 2px solid #22c55e; }
-    .act-btn:disabled {
-      background: rgba(255, 255, 255, 0.48);
-      color: #64748b;
-      border: 1.5px dashed #94a3b8;
-      cursor: not-allowed;
-      box-shadow: none;
-      opacity: 0.52;
-    }
+    .act-btn:disabled { background: rgba(255, 255, 255, 0.48); color: #64748b; border: 1.5px dashed #94a3b8; cursor: not-allowed; box-shadow: none; opacity: 0.52; }
 
-    .fab {
-      position: fixed; bottom: 24px; right: 22px;
-      width: 60px; height: 60px; border-radius: 20px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-      color: #ffffff;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.48);
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      cursor: pointer; z-index: 150;
-      transition: transform 0.15s ease;
-    }
+    .fab { position: fixed; bottom: 24px; right: 22px; width: 60px; height: 60px; border-radius: 20px; background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(37, 99, 235, 0.48); border: 2px solid rgba(255, 255, 255, 0.3); cursor: pointer; z-index: 150; transition: transform 0.15s ease; }
     .fab:active { transform: scale(0.92); }
 
-    /* 📱 Bottom Sheet Modals */
-    .modal {
-      display: none; position: fixed; inset: 0;
-      background: rgba(11, 15, 25, 0.72);
-      backdrop-filter: blur(5px);
-      z-index: 300;
-      align-items: flex-end; justify-content: center;
-    }
-    .modal-content {
-      background: #ffffff;
-      width: 100%; max-width: 520px;
-      border-radius: 26px 26px 0 0;
-      padding: 14px 22px 26px;
-      max-height: 88vh; overflow-y: auto;
-      box-shadow: 0 -15px 40px rgba(0, 0, 0, 0.32);
-      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @media (min-width: 600px) {
-      .modal { align-items: center; padding: 20px; }
-      .modal-content { border-radius: 26px; }
-    }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(11, 15, 25, 0.72); backdrop-filter: blur(5px); z-index: 300; align-items: flex-end; justify-content: center; }
+    .modal-content { background: #ffffff; width: 100%; max-width: 520px; border-radius: 26px 26px 0 0; padding: 14px 22px 26px; max-height: 88vh; overflow-y: auto; box-shadow: 0 -15px 40px rgba(0, 0, 0, 0.32); animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    @media (min-width: 600px) { .modal { align-items: center; padding: 20px; } .modal-content { border-radius: 26px; } }
     .sheet-bar { width: 44px; height: 5px; background: #cbd5e1; border-radius: 4px; margin: 0 auto 16px; }
     .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .modal-hdr h3 { font-size: 1.15rem; font-weight: 700; color: var(--obsidian); }
-    .modal-x {
-      width: 32px; height: 32px; border-radius: 10px; background: #f1f5f9;
-      border: 1px solid #cbd5e1; color: var(--slate-700);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; cursor: pointer;
-    }
+    .modal-x { width: 32px; height: 32px; border-radius: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--slate-700); display: flex; align-items: center; justify-content: center; font-weight: 800; cursor: pointer; }
 
     .form-group { margin-bottom: 14px; text-align: left; }
     .form-group label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--slate-700); margin-bottom: 5px; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 12px;
-      font-size: 0.91rem; font-weight: 600; color: var(--obsidian); background: #f8fafc; outline: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--accent); background: #ffffff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-    }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 0.91rem; font-weight: 600; color: var(--obsidian); background: #f8fafc; outline: none; transition: border-color 0.2s, background 0.2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); background: #ffffff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
 
-    .btn-submit {
-      width: 100%; padding: 13px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-      color: #ffffff; border: none; border-radius: 13px;
-      font-size: 0.96rem; font-weight: 700; margin-top: 8px; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
-      transition: transform 0.12s ease;
-    }
+    .btn-submit { width: 100%; padding: 13px; background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); color: #ffffff; border: none; border-radius: 13px; font-size: 0.96rem; font-weight: 700; margin-top: 8px; cursor: pointer; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32); transition: transform 0.12s ease; }
     .btn-submit:active { transform: scale(0.98); }
 
     .chip-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
@@ -574,23 +206,18 @@
     .btn-sm { padding: 8px 6px; border-radius: 9px; font-size: 0.73rem; font-weight: 800; cursor: pointer; text-align: center; border: 1px solid transparent; }
     .btn-sm:disabled { opacity: 1; cursor: default; box-shadow: inset 0 0 0 2px var(--obsidian); }
 
-    /* 🔄 Animated Loader */
-    .loading-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(11, 15, 25, 0.8);
-      backdrop-filter: blur(5px);
-      color: white; z-index: 400;
-      flex-direction: column; gap: 14px;
-      justify-content: center; align-items: center;
-      font-weight: 700; font-size: 0.94rem;
+    /* Admin Share Control Strip */
+    .share-admin-strip {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-top: 8px; border-top: 1px dashed #cbd5e1; margin-top: 2px;
     }
-    .spinner {
-      width: 42px; height: 42px;
-      border: 4px solid rgba(255, 255, 255, 0.2);
-      border-top-color: #38bdf8;
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-    }
+    .btn-share-adm { padding: 5px 10px; border-radius: 8px; font-size: 0.71rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; }
+    .btn-share-allow { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    .btn-share-pending { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .btn-share-revoke { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+
+    .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(11, 15, 25, 0.8); backdrop-filter: blur(5px); color: white; z-index: 400; flex-direction: column; gap: 14px; justify-content: center; align-items: center; font-weight: 700; font-size: 0.94rem; }
+    .spinner { width: 42px; height: 42px; border: 4px solid rgba(255, 255, 255, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.75s linear infinite; }
 
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes slideUp { from { transform: translateY(35px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
@@ -742,6 +369,24 @@
     </div>
   </div>
 
+  <!-- Share Permission Request Modal (For non-Admin users) -->
+  <div class="modal" id="share-req-modal" onclick="if(event.target===this)closeShareReqModal()">
+    <div class="modal-content" style="text-align:center;">
+      <div class="sheet-bar"></div>
+      <div class="modal-hdr">
+        <h3>🔒 Share Permission Required</h3>
+        <span class="modal-x" onclick="closeShareReqModal()">✕</span>
+      </div>
+      <p style="font-size:0.86rem; color:#475569; margin-bottom:16px; line-height:1.5; font-weight:500;">
+        Only Admin can share tasks on WhatsApp. Please request Admin permission to unlock the Share button.
+      </p>
+      <div id="share-pending-msg" style="display:none; background:#fef9c3; border:1.5px solid #eab308; color:#854d0e; padding:12px; border-radius:12px; font-size:0.83rem; font-weight:700; margin-bottom:12px;">
+        ⏳ Your Share Permission request has been sent. Waiting for Admin approval.
+      </div>
+      <button type="button" id="share-req-submit-btn" class="btn-submit" onclick="submitShareRequest()">🔑 Request Share Permission</button>
+    </div>
+  </div>
+
   <!-- Add New Task Modal -->
   <div class="modal" id="task-modal" onclick="if(event.target===this)closeModal()">
     <div class="modal-content">
@@ -878,6 +523,8 @@
     let canView = false;
     let isEditor = false;
     let isAdmin = false;
+    let canShare = false;
+    let shareStatus = 'No';
 
     function normEmail(val) {
       if (!val) return "";
@@ -950,6 +597,8 @@
       canView = false;
       isEditor = false;
       isAdmin = false;
+      canShare = false;
+      shareStatus = 'No';
       const pendingBox = document.getElementById('pending-box');
       const blockedBox = document.getElementById('blocked-box');
       const roleBadge = document.getElementById('role-badge');
@@ -961,6 +610,8 @@
           canView = true;
           isEditor = true;
           isAdmin = true;
+          canShare = true;
+          shareStatus = 'Approved';
           document.getElementById('user-info-text').innerText = "👑 Admin • Arif";
           roleBadge.innerText = "Admin";
           roleBadge.className = "role-badge badge-editor";
@@ -969,16 +620,18 @@
           const found = allUsers.find(u => normEmail(u.phone) === target);
           if (found) {
             myName = found.name;
+            shareStatus = found.share || 'No';
+            canShare = (shareStatus === 'Approved');
             if (found.status === 'Approved') {
               canView = true;
               isEditor = true;
-              document.getElementById('user-info-text').innerText = "👤 " + myName + " • " + myPhone;
+              document.getElementById('user-info-text').innerText = "👤 " + myName + (canShare ? " • Share ON" : "");
               roleBadge.innerText = "Editor";
               roleBadge.className = "role-badge badge-editor";
             } else if (found.status === 'Viewer') {
               canView = true;
               isEditor = false;
-              document.getElementById('user-info-text').innerText = "👁️ " + myName + " • " + myPhone;
+              document.getElementById('user-info-text').innerText = "👁️ " + myName + (canShare ? " • Share ON" : "");
               roleBadge.innerText = "View Only";
               roleBadge.className = "role-badge badge-viewer";
             } else if (found.status === 'Pending') {
@@ -1070,8 +723,12 @@
       setTab(tab, targetEl);
     }
 
-    // WhatsApp Share Function
+    // Share Function (Only Admin or Share-Approved Users)
     function shareTask(rowIndex) {
+      if (!canShare) {
+        openShareReqModal();
+        return;
+      }
       const t = allTasks.find(x => x.rowIndex === rowIndex);
       if (!t) return;
       let lines = [
@@ -1097,6 +754,34 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+    }
+
+    function openShareReqModal() {
+      const pendingMsg = document.getElementById('share-pending-msg');
+      const reqBtn = document.getElementById('share-req-submit-btn');
+      if (shareStatus === 'Pending') {
+        pendingMsg.style.display = 'block';
+        reqBtn.innerText = '🔄 Check Approval Status';
+      } else {
+        pendingMsg.style.display = 'none';
+        reqBtn.innerText = '🔑 Request Share Permission';
+      }
+      document.getElementById('share-req-modal').style.display = 'flex';
+    }
+    function closeShareReqModal() { document.getElementById('share-req-modal').style.display = 'none'; }
+
+    function submitShareRequest() {
+      closeShareReqModal();
+      if (shareStatus === 'Pending') {
+        fetchData();
+        return;
+      }
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        showLoader(true);
+        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).requestShareAccess(myPhone);
+      } else {
+        callApi({ action: 'requestShare', userPhone: myPhone }, onDataLoaded);
+      }
     }
 
     function renderTasks() {
@@ -1126,6 +811,7 @@
 
       const pencilSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
       const shareSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>';
+      const lockSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
 
       container.innerHTML = filtered.map(t => {
         let cardClass = '';
@@ -1170,6 +856,15 @@
 
         const safeAssign = (t.assignGroup || '').replace(/'/g, "\\'");
 
+        let shareBtnHtml = '';
+        if (canShare) {
+          shareBtnHtml = `<button class="share-btn" title="Share on WhatsApp" onclick="shareTask(${t.rowIndex})">${shareSvg}</button>`;
+        } else if (shareStatus === 'Pending') {
+          shareBtnHtml = `<button class="share-btn pending" title="Share Approval Pending" onclick="openShareReqModal()">${lockSvg}</button>`;
+        } else {
+          shareBtnHtml = `<button class="share-btn locked" title="Request Share Permission" onclick="openShareReqModal()">${lockSvg}</button>`;
+        }
+
         return `
           <div class="card ${cardClass}">
             <div class="card-inner">
@@ -1180,7 +875,7 @@
                 </div>
                 <div class="card-right-group">
                   <span class="status-pill ${statusClass}">${t.status || 'To Do'}</span>
-                  <button class="share-btn" title="Share on WhatsApp" onclick="shareTask(${t.rowIndex})">${shareSvg}</button>
+                  ${shareBtnHtml}
                 </div>
               </div>
 
@@ -1287,6 +982,28 @@
         else if (isView) statusLabel = "👁️ View Only";
         else if (isBlock) statusLabel = "🚫 Blocked";
 
+        const uShare = u.share || 'No';
+        let shareHtml = '';
+        if (uShare === 'Approved') {
+          shareHtml = `
+            <span style="font-size:0.72rem; font-weight:700; color:#15803d;">📤 Share: Allowed</span>
+            <button class="btn-share-adm btn-share-revoke" onclick="adminChangeShare('${u.phone}', 'No')">🔒 Revoke Share</button>
+          `;
+        } else if (uShare === 'Pending') {
+          shareHtml = `
+            <span style="font-size:0.72rem; font-weight:700; color:#b45309;">⏳ Share Requested!</span>
+            <div style="display:flex; gap:5px;">
+              <button class="btn-share-adm btn-share-allow" onclick="adminChangeShare('${u.phone}', 'Approved')">✅ Approve Share</button>
+              <button class="btn-share-adm btn-share-revoke" onclick="adminChangeShare('${u.phone}', 'No')">✖</button>
+            </div>
+          `;
+        } else {
+          shareHtml = `
+            <span style="font-size:0.72rem; font-weight:600; color:#64748b;">🔒 Share: Locked</span>
+            <button class="btn-share-adm btn-share-allow" onclick="adminChangeShare('${u.phone}', 'Approved')">📤 Allow Share</button>
+          `;
+        }
+
         return `
           <div class="user-row">
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1309,6 +1026,7 @@
                 ${isBlock ? '✔ Blocked' : '🚫 Block'}
               </button>
             </div>
+            <div class="share-admin-strip">${shareHtml}</div>
           </div>
         `;
       }).join('');
@@ -1323,6 +1041,18 @@
         google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).adminUpdateUser(pin, targetEmail, newRole);
       } else {
         callApi({ action: 'adminUpdateUser', adminPin: pin, targetPhone: targetEmail, newRole: newRole }, onDataLoaded);
+      }
+    }
+
+    function adminChangeShare(targetEmail, shareStat) {
+      const pin = document.getElementById('admin-pin-input').value.trim() || myPhone;
+      if (pin !== ADMIN_SECRET) { alert('Please enter valid Admin PIN first!'); return; }
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        showLoader(true);
+        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).adminUpdateShare(pin, targetEmail, shareStat);
+      } else {
+        callApi({ action: 'adminUpdateShare', adminPin: pin, targetPhone: targetEmail, shareStatus: shareStat }, onDataLoaded);
       }
     }
 
