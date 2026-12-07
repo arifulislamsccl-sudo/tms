@@ -136,14 +136,7 @@
     .st-done { background: #15803d; color: #ffffff; }
     .st-todo { background: #475569; color: #ffffff; }
 
-    /* Share Button (Active vs Locked vs Pending) */
-    .share-btn {
-      width: 28px; height: 28px; border-radius: 9px;
-      background: #ffffff; border: 1.5px solid #22c55e; color: #15803d;
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 2px 5px rgba(21, 128, 61, 0.14);
-      flex-shrink: 0; transition: transform 0.12s ease, background 0.15s ease;
-    }
+    .share-btn { width: 28px; height: 28px; border-radius: 9px; background: #ffffff; border: 1.5px solid #22c55e; color: #15803d; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(21, 128, 61, 0.14); flex-shrink: 0; transition: transform 0.12s ease, background 0.15s ease; }
     .share-btn:active { transform: scale(0.9); background: #dcfce7; }
     .share-btn.locked { border-color: #94a3b8; color: #64748b; background: rgba(255,255,255,0.8); box-shadow: none; }
     .share-btn.pending { border-color: #f59e0b; color: #b45309; background: #fef3c7; }
@@ -162,12 +155,12 @@
     .prio-medium { background: #0284c7; color: #ffffff; }
     .prio-normal { background: #e2e8f0; color: #334155; }
 
-    .edit-chip { background: #f1f5f9; border: 1px solid #cbd5e1; color: #0369a1; border-radius: 7px; padding: 2px 7px; font-size: 0.68rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; }
+    .edit-chip { background: #f1f5f9; border: 1px solid #cbd5e1; color: #0369a1; border-radius: 7px; padding: 2px 7px; font-size: 0.68rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
     .edit-chip:active { transform: scale(0.92); background: #e0f2fe; }
     .edit-chip.warn { color: #b91c1c; background: #fef2f2; border-color: #fca5a5; }
     .edit-chip.note { color: #c2410c; background: #fff7ed; border-color: #fdba74; }
 
-    .date-strip { background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(15, 23, 42, 0.12); border-left: 3.5px solid #475569; border-radius: 11px; padding: 7px 10px; font-size: 0.72rem; font-weight: 600; color: #1e293b; margin-bottom: 10px; line-height: 1.6; }
+    .date-strip { background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(15, 23, 42, 0.12); border-left: 3.5px solid #475569; border-radius: 11px; padding: 7px 10px; font-size: 0.72rem; font-weight: 600; color: #1e293b; margin-bottom: 10px; line-height: 1.6; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .comment-box { background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(220, 38, 38, 0.22); border-left: 3.5px solid #ef4444; border-radius: 11px; padding: 7px 10px; font-size: 0.76rem; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .card-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 12px; padding-left: 4px; border-top: 1.5px solid rgba(15, 23, 42, 0.1); margin-top: auto; }
@@ -190,9 +183,12 @@
     .modal-x { width: 32px; height: 32px; border-radius: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--slate-700); display: flex; align-items: center; justify-content: center; font-weight: 800; cursor: pointer; }
 
     .form-group { margin-bottom: 14px; text-align: left; }
-    .form-group label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--slate-700); margin-bottom: 5px; }
+    .form-group label { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; font-weight: 700; color: var(--slate-700); margin-bottom: 5px; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 0.91rem; font-weight: 600; color: var(--obsidian); background: #f8fafc; outline: none; transition: border-color 0.2s, background 0.2s; }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); background: #ffffff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
+
+    .today-pill { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; padding: 2px 8px; border-radius: 8px; font-size: 0.68rem; font-weight: 800; cursor: pointer; }
+    .today-pill:active { background: #0284c7; color: #ffffff; }
 
     .btn-submit { width: 100%; padding: 13px; background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); color: #ffffff; border: none; border-radius: 13px; font-size: 0.96rem; font-weight: 700; margin-top: 8px; cursor: pointer; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32); transition: transform 0.12s ease; }
     .btn-submit:active { transform: scale(0.98); }
@@ -206,14 +202,9 @@
     .btn-sm { padding: 8px 6px; border-radius: 9px; font-size: 0.73rem; font-weight: 800; cursor: pointer; text-align: center; border: 1px solid transparent; }
     .btn-sm:disabled { opacity: 1; cursor: default; box-shadow: inset 0 0 0 2px var(--obsidian); }
 
-    /* Admin Share Control Strip */
-    .share-admin-strip {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding-top: 8px; border-top: 1px dashed #cbd5e1; margin-top: 2px;
-    }
+    .share-admin-strip { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; margin-top: 2px; }
     .btn-share-adm { padding: 5px 10px; border-radius: 8px; font-size: 0.71rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; }
     .btn-share-allow { background: #dcfce7; color: #15803d; border-color: #86efac; }
-    .btn-share-pending { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
     .btn-share-revoke { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
 
     .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(11, 15, 25, 0.8); backdrop-filter: blur(5px); color: white; z-index: 400; flex-direction: column; gap: 14px; justify-content: center; align-items: center; font-weight: 700; font-size: 0.94rem; }
@@ -369,7 +360,7 @@
     </div>
   </div>
 
-  <!-- Share Permission Request Modal (For non-Admin users) -->
+  <!-- Share Permission Request Modal -->
   <div class="modal" id="share-req-modal" onclick="if(event.target===this)closeShareReqModal()">
     <div class="modal-content" style="text-align:center;">
       <div class="sheet-bar"></div>
@@ -501,6 +492,42 @@
           </select>
         </div>
         <button type="submit" class="btn-submit">Update Priority</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 📅 Edit Dates Modal (Admin Only) -->
+  <div class="modal" id="date-modal" onclick="if(event.target===this)closeDateModal()">
+    <div class="modal-content">
+      <div class="sheet-bar"></div>
+      <div class="modal-hdr">
+        <h3>📅 Edit Task Dates (Admin Only)</h3>
+        <span class="modal-x" onclick="closeDateModal()">✕</span>
+      </div>
+      <form onsubmit="submitDateUpdate(event)">
+        <input type="hidden" id="edit-date-row">
+        <div class="form-group">
+          <label>
+            <span>In Progress Dates (DD/MM/YYYY)</span>
+            <span class="today-pill" onclick="appendToday('edit-date-prog', false)">+ Today</span>
+          </label>
+          <textarea id="edit-date-prog" rows="2" class="mono" placeholder="e.g. 07/12/2026 (new line for multiple)"></textarea>
+        </div>
+        <div class="form-group">
+          <label>
+            <span>Hold Dates (DD/MM/YYYY)</span>
+            <span class="today-pill" onclick="appendToday('edit-date-hold', false)">+ Today</span>
+          </label>
+          <textarea id="edit-date-hold" rows="2" class="mono" placeholder="e.g. 07/12/2026 (new line for multiple)"></textarea>
+        </div>
+        <div class="form-group">
+          <label>
+            <span>Completed Date (DD/MM/YYYY)</span>
+            <span class="today-pill" onclick="appendToday('edit-date-done', true)">+ Today</span>
+          </label>
+          <input type="text" id="edit-date-done" class="mono" placeholder="e.g. 07/12/2026">
+        </div>
+        <button type="submit" class="btn-submit">Save Dates</button>
       </form>
     </div>
   </div>
@@ -723,7 +750,6 @@
       setTab(tab, targetEl);
     }
 
-    // Share Function (Only Admin or Share-Approved Users)
     function shareTask(rowIndex) {
       if (!canShare) {
         openShareReqModal();
@@ -844,6 +870,16 @@
         if (t.holdDate) dateLogs.push(`<b>Hold:</b> <span class="mono">${t.holdDate.replace(/\n/g, ', ')}</span>`);
         if (t.completedDate) dateLogs.push(`<b>Completed:</b> <span class="mono">${t.completedDate}</span>`);
 
+        let dateStripHtml = '';
+        if (dateLogs.length > 0 || isAdmin) {
+          dateStripHtml = `
+            <div class="date-strip">
+              <div>${dateLogs.length ? '📅 ' + dateLogs.join('<br>📅 ') : '<span style="color:#64748b;">📅 No dates set</span>'}</div>
+              ${isAdmin ? `<button class="edit-chip" onclick="openDateModal(${t.rowIndex})">${pencilSvg} Date</button>` : ''}
+            </div>
+          `;
+        }
+
         const canEditComment = (!isCompleted && isEditor);
         let commentHtml = '';
         if (t.comments || canEditComment) {
@@ -903,7 +939,7 @@
                 </div>` : ''}
               </div>
 
-              ${dateLogs.length ? `<div class="date-strip">📅 ${dateLogs.join('<br>📅 ')}</div>` : ''}
+              ${dateStripHtml}
               ${commentHtml}
             </div>
 
@@ -1120,6 +1156,54 @@
         google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).updatePriority(rowIndex, newPriority, myPhone);
       } else {
         callApi({ action: 'updatePriority', rowIndex: rowIndex, newPriority: newPriority, userPhone: myPhone }, onDataLoaded);
+      }
+    }
+
+    // Admin Date Edit Modal Functions
+    function appendToday(inputId, isSingle) {
+      const d = new Date();
+      const today = ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear();
+      const el = document.getElementById(inputId);
+      if (isSingle) {
+        el.value = today;
+      } else {
+        const cur = el.value.trim();
+        el.value = cur ? cur + "\n" + today : today;
+      }
+    }
+
+    function openDateModal(rowIndex) {
+      if (!isAdmin) return;
+      const task = allTasks.find(t => t.rowIndex === rowIndex);
+      document.getElementById('edit-date-row').value = rowIndex;
+      document.getElementById('edit-date-prog').value = task ? (task.inProgressDate || '') : '';
+      document.getElementById('edit-date-hold').value = task ? (task.holdDate || '') : '';
+      document.getElementById('edit-date-done').value = task ? (task.completedDate || '') : '';
+      document.getElementById('date-modal').style.display = 'flex';
+    }
+    function closeDateModal() { document.getElementById('date-modal').style.display = 'none'; }
+
+    function submitDateUpdate(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const rowIndex = parseInt(document.getElementById('edit-date-row').value, 10);
+      const inProgressDate = document.getElementById('edit-date-prog').value;
+      const holdDate = document.getElementById('edit-date-hold').value;
+      const completedDate = document.getElementById('edit-date-done').value;
+      closeDateModal();
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        showLoader(true);
+        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).updateDates(rowIndex, inProgressDate, holdDate, completedDate, myPhone);
+      } else {
+        callApi({
+          action: 'updateDates',
+          rowIndex: rowIndex,
+          inProgressDate: inProgressDate,
+          holdDate: holdDate,
+          completedDate: completedDate,
+          userPhone: myPhone
+        }, onDataLoaded);
       }
     }
 
