@@ -128,13 +128,23 @@
     .sr-tag { background: var(--obsidian); color: #ffffff; font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 9px; box-shadow: 0 2px 6px rgba(11, 15, 25, 0.22); }
     .unit-tag { background: #ffffff; color: #0369a1; border: 1.5px solid #7dd3fc; font-size: 0.73rem; font-weight: 800; padding: 3px 9px; border-radius: 9px; }
 
-    .card-right-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .status-pill { font-size: 0.69rem; font-weight: 800; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.03em; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .card-right-group { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .status-pill { font-size: 0.68rem; font-weight: 800; padding: 4px 9px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.03em; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .st-prog { background: #b45309; color: #ffffff; }
     .st-hold { background: #7e22ce; color: #ffffff; }
     .st-done { background: #15803d; color: #ffffff; }
     .st-todo { background: #475569; color: #ffffff; }
+
+    /* Admin Edit Task Button */
+    .task-edit-btn {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: #ffffff; border: 1.5px solid #38bdf8; color: #0284c7;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 2px 5px rgba(2, 132, 199, 0.14);
+      flex-shrink: 0; transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .task-edit-btn:active { transform: scale(0.9); background: #e0f2fe; }
 
     .share-btn { width: 28px; height: 28px; border-radius: 9px; background: #ffffff; border: 1.5px solid #22c55e; color: #15803d; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(21, 128, 61, 0.14); flex-shrink: 0; transition: transform 0.12s ease, background 0.15s ease; }
     .share-btn:active { transform: scale(0.9); background: #dcfce7; }
@@ -429,6 +439,52 @@
           <input type="text" name="comments" placeholder="Optional notes...">
         </div>
         <button type="submit" class="btn-submit">Save Task</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ✏️ Edit Full Task Modal (Admin Only) -->
+  <div class="modal" id="edit-task-modal" onclick="if(event.target===this)closeEditTaskModal()">
+    <div class="modal-content">
+      <div class="sheet-bar"></div>
+      <div class="modal-hdr">
+        <h3>✏️ Edit Task (Admin Only)</h3>
+        <span class="modal-x" onclick="closeEditTaskModal()">✕</span>
+      </div>
+      <form onsubmit="submitEditTask(event)">
+        <input type="hidden" id="edit-task-row">
+        <div class="form-group">
+          <label>Work Description</label>
+          <textarea id="edit-task-desc" rows="3" required placeholder="Write detailed work description..."></textarea>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label>Unit</label>
+            <input type="text" id="edit-task-unit" list="unit-list" required placeholder="Unit">
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="edit-task-prio">
+              <option value="Normal">● Normal</option>
+              <option value="Medium">◆ Medium</option>
+              <option value="High">▲ High</option>
+              <option value="Urgent">🔥 Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Responsible Person</label>
+          <input type="text" id="edit-task-person" list="officer-list" placeholder="Officer Name">
+        </div>
+        <div class="form-group">
+          <label>Assign Group</label>
+          <input type="text" id="edit-task-assign" list="assign-list" placeholder="e.g. Mohiuddin, Sumon, Lablu...">
+        </div>
+        <div class="form-group">
+          <label>Comments</label>
+          <input type="text" id="edit-task-comments" placeholder="Optional notes...">
+        </div>
+        <button type="submit" class="btn-submit">Save Changes</button>
       </form>
     </div>
   </div>
@@ -836,6 +892,7 @@
       }
 
       const pencilSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
+      const editTaskSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
       const shareSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>';
       const lockSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
 
@@ -864,6 +921,7 @@
         else if (prioVal === 'Medium') { prioClass = 'prio-medium'; prioText = '◆ Medium'; }
 
         const canEditPrio = (isAdmin && (isTodo || isInProgress || isHold));
+        const canEditFullTask = (isAdmin && !isCompleted);
 
         let dateLogs = [];
         if (t.inProgressDate) dateLogs.push(`<b>In Progress:</b> <span class="mono">${t.inProgressDate.replace(/\n/g, ', ')}</span>`);
@@ -911,6 +969,7 @@
                 </div>
                 <div class="card-right-group">
                   <span class="status-pill ${statusClass}">${t.status || 'To Do'}</span>
+                  ${canEditFullTask ? `<button class="task-edit-btn" title="Edit Task (Admin)" onclick="openEditTaskModal(${t.rowIndex})">${editTaskSvg}</button>` : ''}
                   ${shareBtnHtml}
                 </div>
               </div>
@@ -1092,6 +1151,44 @@
       }
     }
 
+    // Full Task Edit Modal Functions (Admin Only)
+    function openEditTaskModal(rowIndex) {
+      if (!isAdmin) return;
+      const t = allTasks.find(x => x.rowIndex === rowIndex);
+      if (!t) return;
+      document.getElementById('edit-task-row').value = rowIndex;
+      document.getElementById('edit-task-desc').value = t.desc || '';
+      document.getElementById('edit-task-unit').value = t.unit || '';
+      document.getElementById('edit-task-prio').value = t.priority || 'Normal';
+      document.getElementById('edit-task-person').value = t.person || '';
+      document.getElementById('edit-task-assign').value = t.assignGroup || '';
+      document.getElementById('edit-task-comments').value = t.comments || '';
+      document.getElementById('edit-task-modal').style.display = 'flex';
+    }
+    function closeEditTaskModal() { document.getElementById('edit-task-modal').style.display = 'none'; }
+
+    function submitEditTask(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const rowIndex = parseInt(document.getElementById('edit-task-row').value, 10);
+      const data = {
+        desc: document.getElementById('edit-task-desc').value,
+        unit: document.getElementById('edit-task-unit').value,
+        priority: document.getElementById('edit-task-prio').value,
+        person: document.getElementById('edit-task-person').value,
+        assignGroup: document.getElementById('edit-task-assign').value,
+        comments: document.getElementById('edit-task-comments').value
+      };
+      closeEditTaskModal();
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        showLoader(true);
+        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).editTaskDetails(rowIndex, data, myPhone);
+      } else {
+        callApi({ action: 'editTask', rowIndex: rowIndex, form: JSON.stringify(data), userPhone: myPhone }, onDataLoaded);
+      }
+    }
+
     function openAssignModal(rowIndex, currentAssign) {
       document.getElementById('edit-assign-row').value = rowIndex;
       document.getElementById('edit-assign-input').value = currentAssign;
@@ -1159,7 +1256,6 @@
       }
     }
 
-    // Admin Date Edit Modal Functions
     function appendToday(inputId, isSingle) {
       const d = new Date();
       const today = ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear();
