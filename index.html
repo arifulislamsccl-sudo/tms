@@ -18,50 +18,16 @@
       --accent: #0284c7;
     }
 
-    html, body {
-      margin: 0 !important;
-      padding: 0 !important;
-      overflow-x: hidden;
-      background-color: var(--bg-canvas);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    html, body { margin: 0 !important; padding: 0 !important; overflow-x: hidden; background-color: var(--bg-canvas); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
     h1, h2, h3, .kpi-num { font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif; }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
-    body {
-      background-color: var(--bg-canvas);
-      background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
-      background-size: 20px 20px;
-      color: var(--slate-900);
-      padding-bottom: 105px !important;
-      min-height: 100vh;
-    }
+    body { background-color: var(--bg-canvas); background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px); background-size: 20px 20px; color: var(--slate-900); padding-bottom: 105px !important; min-height: 100vh; }
 
-    .lock-screen {
-      display: none; position: fixed; inset: 0;
-      background: radial-gradient(circle at 15% 15%, #1e3a8a 0%, #0b0f19 48%, #030712 100%);
-      color: #ffffff; z-index: 250; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
-    }
-    .lock-card {
-      background: #ffffff; color: var(--slate-900); width: 100%; max-width: 400px;
-      border-radius: 26px; padding: 32px 24px 26px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
-      text-align: center; animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .lock-emblem {
-      width: 64px; height: 64px; margin: 0 auto 16px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-      border-radius: 20px; display: flex; align-items: center; justify-content: center;
-      color: #ffffff; box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
-    }
+    .lock-screen { display: none; position: fixed; inset: 0; background: radial-gradient(circle at 15% 15%, #1e3a8a 0%, #0b0f19 48%, #030712 100%); color: #ffffff; z-index: 250; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+    .lock-card { background: #ffffff; color: var(--slate-900); width: 100%; max-width: 400px; border-radius: 26px; padding: 32px 24px 26px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65); text-align: center; animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+    .lock-emblem { width: 64px; height: 64px; margin: 0 auto 16px; background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #ffffff; box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35); }
     .lock-card h3 { font-size: 1.38rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--obsidian); }
     .lock-card p { font-size: 0.83rem; color: var(--slate-500); margin-bottom: 22px; line-height: 1.5; font-weight: 500; }
     .pending-box { display: none; background: #fef9c3; border: 1.5px solid #eab308; color: #713f12; padding: 14px; border-radius: 14px; font-size: 0.83rem; font-weight: 700; margin-bottom: 18px; line-height: 1.5; }
@@ -136,14 +102,7 @@
     .st-done { background: #15803d; color: #ffffff; }
     .st-todo { background: #475569; color: #ffffff; }
 
-    /* Admin Edit Task Button */
-    .task-edit-btn {
-      width: 28px; height: 28px; border-radius: 9px;
-      background: #ffffff; border: 1.5px solid #38bdf8; color: #0284c7;
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 2px 5px rgba(2, 132, 199, 0.14);
-      flex-shrink: 0; transition: transform 0.12s ease, background 0.15s ease;
-    }
+    .task-edit-btn { width: 28px; height: 28px; border-radius: 9px; background: #ffffff; border: 1.5px solid #38bdf8; color: #0284c7; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(2, 132, 199, 0.14); flex-shrink: 0; transition: transform 0.12s ease, background 0.15s ease; }
     .task-edit-btn:active { transform: scale(0.9); background: #e0f2fe; }
 
     .share-btn { width: 28px; height: 28px; border-radius: 9px; background: #ffffff; border: 1.5px solid #22c55e; color: #15803d; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(21, 128, 61, 0.14); flex-shrink: 0; transition: transform 0.12s ease, background 0.15s ease; }
@@ -193,9 +152,31 @@
     .modal-x { width: 32px; height: 32px; border-radius: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--slate-700); display: flex; align-items: center; justify-content: center; font-weight: 800; cursor: pointer; }
 
     .form-group { margin-bottom: 14px; text-align: left; }
-    .form-group label { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; font-weight: 700; color: var(--slate-700); margin-bottom: 5px; }
+    .form-group label { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; font-weight: 700; color: var(--slate-700); margin-bottom: 5px; gap: 6px; flex-wrap: wrap; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 0.91rem; font-weight: 600; color: var(--obsidian); background: #f8fafc; outline: none; transition: border-color 0.2s, background 0.2s; }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); background: #ffffff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
+
+    .desc-tools { display: flex; gap: 6px; align-items: center; }
+    .voice-btn { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #ffffff; border: none; padding: 4px 10px; border-radius: 9px; font-size: 0.7rem; font-weight: 800; cursor: pointer; display: none; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3); transition: transform 0.12s ease, opacity 0.15s ease; }
+    .voice-btn.recording { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25); animation: pulseRec 1s infinite; }
+    .voice-btn:active { transform: scale(0.94); }
+    .voice-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .voice-status-bar { display: none; margin-bottom: 7px; padding: 7px 11px; border-radius: 10px; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; font-size: 0.74rem; font-weight: 700; align-items: center; justify-content: space-between; }
+
+    .ai-btn { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #ffffff; border: none; padding: 4px 10px; border-radius: 9px; font-size: 0.7rem; font-weight: 800; cursor: pointer; display: none; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3); transition: transform 0.12s ease, opacity 0.15s ease; }
+    .ai-btn:active { transform: scale(0.94); }
+    .ai-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .ai-box { margin-top: 8px; background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 14px; padding: 10px 12px; animation: fadeUp 0.2s ease; }
+    .ai-box-hdr { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 800; color: #5b21b6; margin-bottom: 8px; }
+    .ai-item { background: #ffffff; border: 1.5px solid #ddd6fe; border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.1s; }
+    .ai-item:last-child { margin-bottom: 0; }
+    .ai-item:active { transform: scale(0.98); background: #ede9fe; border-color: #8b5cf6; }
+    .ai-tag { font-size: 0.66rem; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 3px; }
+    .ai-item.polished .ai-tag { color: #6366f1; }
+    .ai-text { font-size: 0.85rem; font-weight: 600; color: var(--obsidian); line-height: 1.45; }
+    .ai-note { font-size: 0.71rem; color: #6d28d9; font-weight: 600; margin-bottom: 7px; }
 
     .today-pill { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; padding: 2px 8px; border-radius: 8px; font-size: 0.68rem; font-weight: 800; cursor: pointer; }
     .today-pill:active { background: #0284c7; color: #ffffff; }
@@ -212,10 +193,11 @@
     .btn-sm { padding: 8px 6px; border-radius: 9px; font-size: 0.73rem; font-weight: 800; cursor: pointer; text-align: center; border: 1px solid transparent; }
     .btn-sm:disabled { opacity: 1; cursor: default; box-shadow: inset 0 0 0 2px var(--obsidian); }
 
-    .share-admin-strip { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; margin-top: 2px; }
-    .btn-share-adm { padding: 5px 10px; border-radius: 8px; font-size: 0.71rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; }
+    .perm-strip { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; margin-top: 2px; }
+    .btn-perm-adm { padding: 5px 10px; border-radius: 8px; font-size: 0.71rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; }
     .btn-share-allow { background: #dcfce7; color: #15803d; border-color: #86efac; }
-    .btn-share-revoke { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+    .btn-ai-allow { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+    .btn-perm-revoke { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
 
     .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(11, 15, 25, 0.8); backdrop-filter: blur(5px); color: white; z-index: 400; flex-direction: column; gap: 14px; justify-content: center; align-items: center; font-weight: 700; font-size: 0.94rem; }
     .spinner { width: 42px; height: 42px; border: 4px solid rgba(255, 255, 255, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.75s linear infinite; }
@@ -223,6 +205,7 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes slideUp { from { transform: translateY(35px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     @keyframes fadeUp { from { transform: translateY(15px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes pulseRec { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
   </style>
 </head>
 <body>
@@ -398,8 +381,19 @@
       </div>
       <form id="new-task-form" onsubmit="submitNewTask(event)">
         <div class="form-group">
-          <label>Work Description</label>
-          <textarea name="desc" rows="3" required placeholder="Write detailed work description..."></textarea>
+          <label>
+            <span>Work Description</span>
+            <div class="desc-tools">
+              <button type="button" class="voice-btn" id="btn-voice-add" onclick="toggleVoice('add-task-desc', 'ai-box-add', 'btn-voice-add', 'voice-bar-add')">🎤 Voice</button>
+              <button type="button" class="ai-btn" id="btn-ai-add" onclick="runAiCheck('add-task-desc', 'ai-box-add', 'btn-ai-add')">✨ AI Fix</button>
+            </div>
+          </label>
+          <div id="voice-bar-add" class="voice-status-bar">
+            <span>🔴 Listening... Speak task details clearly</span>
+            <span id="voice-timer-add">0s</span>
+          </div>
+          <textarea id="add-task-desc" name="desc" rows="3" required placeholder="Write or tap 🎤 Voice to dictate task..."></textarea>
+          <div id="ai-box-add" class="ai-box" style="display:none;"></div>
         </div>
         <div class="form-group">
           <label>Unit</label>
@@ -454,8 +448,19 @@
       <form onsubmit="submitEditTask(event)">
         <input type="hidden" id="edit-task-row">
         <div class="form-group">
-          <label>Work Description</label>
+          <label>
+            <span>Work Description</span>
+            <div class="desc-tools">
+              <button type="button" class="voice-btn" id="btn-voice-edit" onclick="toggleVoice('edit-task-desc', 'ai-box-edit', 'btn-voice-edit', 'voice-bar-edit')">🎤 Voice</button>
+              <button type="button" class="ai-btn" id="btn-ai-edit" onclick="runAiCheck('edit-task-desc', 'ai-box-edit', 'btn-ai-edit')">✨ AI Fix</button>
+            </div>
+          </label>
+          <div id="voice-bar-edit" class="voice-status-bar">
+            <span>🔴 Listening... Speak task details clearly</span>
+            <span id="voice-timer-edit">0s</span>
+          </div>
           <textarea id="edit-task-desc" rows="3" required placeholder="Write detailed work description..."></textarea>
+          <div id="ai-box-edit" class="ai-box" style="display:none;"></div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div class="form-group">
@@ -607,11 +612,24 @@
     let isEditor = false;
     let isAdmin = false;
     let canShare = false;
+    let canAi = false;
     let shareStatus = 'No';
+    window._aiSuggestions = [];
+
+    let activeRecorder = null;
+    let activeStream = null;
+    let activeSpeechRec = null;
+    let recTimerInterval = null;
+    let recChunks = [];
+    let isRecordingNow = false;
 
     function normEmail(val) {
       if (!val) return "";
       return val.toString().toLowerCase().trim();
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function syncHeaderHeight() {
@@ -657,7 +675,7 @@
           } else if (data && data.error) {
             showLoader(false);
             alert('Error: ' + data.error);
-          } else if (data && data.tasks) {
+          } else if (data && (data.tasks || data.aiResult)) {
             callback(data);
           } else {
             showLoader(false);
@@ -665,6 +683,300 @@
           }
         })
         .catch(onError);
+    }
+
+    function stopAllVoiceRecording() {
+      isRecordingNow = false;
+      clearInterval(recTimerInterval);
+      if (activeRecorder && activeRecorder.state !== 'inactive') {
+        try { activeRecorder.stop(); } catch (e) {}
+      }
+      if (activeStream) {
+        activeStream.getTracks().forEach(t => t.stop());
+        activeStream = null;
+      }
+      if (activeSpeechRec) {
+        try { activeSpeechRec.stop(); } catch (e) {}
+        activeSpeechRec = null;
+      }
+      ['btn-voice-add', 'btn-voice-edit'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) { b.classList.remove('recording'); b.disabled = false; b.innerText = '🎤 Voice'; }
+      });
+      ['voice-bar-add', 'voice-bar-edit'].forEach(id => {
+        const bar = document.getElementById(id);
+        if (bar) bar.style.display = 'none';
+      });
+    }
+
+    function toggleVoice(textareaId, boxId, btnId, barId) {
+      if (!isAdmin) return;
+      const btnEl = document.getElementById(btnId);
+      const barEl = document.getElementById(barId);
+      const timerId = (btnId === 'btn-voice-add') ? 'voice-timer-add' : 'voice-timer-edit';
+
+      if (isRecordingNow) {
+        if (activeRecorder && activeRecorder.state === 'recording') {
+          isRecordingNow = false;
+          clearInterval(recTimerInterval);
+          btnEl.classList.remove('recording');
+          btnEl.disabled = true;
+          btnEl.innerText = '✨ Processing...';
+          barEl.style.display = 'none';
+          activeRecorder.stop();
+        } else if (activeSpeechRec) {
+          stopAllVoiceRecording();
+        }
+        return;
+      }
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined') {
+        navigator.mediaDevices.getUserMedia({ audio: true })
+          .then(stream => {
+            activeStream = stream;
+            recChunks = [];
+            let options = {};
+            if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm')) {
+              options = { mimeType: 'audio/webm', audioBitsPerSecond: 32000 };
+            }
+            activeRecorder = new MediaRecorder(stream, options);
+            const mimeUsed = activeRecorder.mimeType || 'audio/webm';
+
+            activeRecorder.ondataavailable = e => {
+              if (e.data && e.data.size > 0) recChunks.push(e.data);
+            };
+
+            activeRecorder.onstop = () => {
+              if (activeStream) {
+                activeStream.getTracks().forEach(t => t.stop());
+                activeStream = null;
+              }
+              if (recChunks.length === 0) {
+                btnEl.disabled = false;
+                btnEl.innerText = '🎤 Voice';
+                return;
+              }
+              const blob = new Blob(recChunks, { type: mimeUsed });
+              const reader = new FileReader();
+              reader.onloadend = () => {
+                const base64Audio = reader.result.split(',')[1];
+                sendVoiceAudioToServer(base64Audio, mimeUsed, textareaId, boxId, btnId);
+              };
+              reader.readAsDataURL(blob);
+            };
+
+            isRecordingNow = true;
+            btnEl.classList.add('recording');
+            btnEl.innerText = '⏹ Stop';
+            barEl.style.display = 'flex';
+            let secs = 0;
+            document.getElementById(timerId).innerText = '0s';
+            recTimerInterval = setInterval(() => {
+              secs++;
+              document.getElementById(timerId).innerText = secs + 's';
+              if (secs >= 45) toggleVoice(textareaId, boxId, btnId, barId);
+            }, 1000);
+
+            activeRecorder.start();
+          })
+          .catch(() => {
+            startSpeechFallback(textareaId, boxId, btnId, barId);
+          });
+      } else {
+        startSpeechFallback(textareaId, boxId, btnId, barId);
+      }
+    }
+
+    function startSpeechFallback(textareaId, boxId, btnId, barId) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert('Microphone access is not available in this APK wrapper.\n\nTip: Open the GitHub link in Chrome for direct Voice, OR tap the Mic icon on your phone keyboard inside the Work Description box and then tap ✨ AI Fix!');
+        return;
+      }
+      const btnEl = document.getElementById(btnId);
+      const barEl = document.getElementById(barId);
+      const textEl = document.getElementById(textareaId);
+      const rec = new SR();
+      rec.lang = 'bn-BD';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      activeSpeechRec = rec;
+      isRecordingNow = true;
+      btnEl.classList.add('recording');
+      btnEl.innerText = '⏹ Stop';
+      barEl.style.display = 'flex';
+
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        stopAllVoiceRecording();
+        textEl.value = spoken;
+        runAiCheck(textareaId, boxId, (btnId === 'btn-voice-add' ? 'btn-ai-add' : 'btn-ai-edit'), true);
+      };
+      rec.onerror = () => {
+        stopAllVoiceRecording();
+        alert('Microphone permission denied. Please use your phone keyboard Mic (🎙️) in the box and tap ✨ AI Fix!');
+      };
+      rec.onend = () => {
+        if (isRecordingNow) stopAllVoiceRecording();
+      };
+      rec.start();
+    }
+
+    function sendVoiceAudioToServer(base64Audio, mimeType, textareaId, boxId, btnId) {
+      const btnEl = document.getElementById(btnId);
+      const textEl = document.getElementById(textareaId);
+      const boxEl = document.getElementById(boxId);
+
+      const onVoiceSuccess = function(data) {
+        btnEl.disabled = false;
+        btnEl.innerText = '🎤 Voice';
+        if (data && data.error) {
+          alert('Voice Error: ' + data.error);
+          return;
+        }
+        const res = data.aiResult;
+        if (!res || !res.fixed) {
+          alert('Could not understand voice clearly. Please try again.');
+          return;
+        }
+        textEl.value = res.fixed;
+        textEl.style.borderColor = '#16a34a';
+        textEl.style.background = '#f0fdf4';
+        setTimeout(() => {
+          textEl.style.borderColor = '';
+          textEl.style.background = '';
+        }, 1500);
+
+        window._aiSuggestions = [res.fixed, res.polished || ''];
+        if (res.polished && res.polished.trim() && res.polished.trim() !== res.fixed.trim()) {
+          boxEl.innerHTML = `
+            <div class="ai-box-hdr">
+              <span>🎤 Voice Note Applied!</span>
+              <span style="cursor:pointer; font-size:0.9rem;" onclick="document.getElementById('${boxId}').style.display='none'">✕</span>
+            </div>
+            <div class="ai-note">ℹ️ ${escapeHtml(res.mistakes)}</div>
+            <div class="ai-item polished" onclick="applyAiSuggestion('${textareaId}', '${boxId}', 1)">
+              <div class="ai-tag">💼 Alternative Executive Version (Tap to Switch)</div>
+              <div class="ai-text">${escapeHtml(res.polished)}</div>
+            </div>
+          `;
+          boxEl.style.display = 'block';
+        }
+      };
+
+      const onVoiceErr = function(err) {
+        btnEl.disabled = false;
+        btnEl.innerText = '🎤 Voice';
+        alert('Voice upload failed: ' + (err.message || 'Check connection or deploy New Version of Code.gs!'));
+      };
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(onVoiceSuccess).withFailureHandler(onVoiceErr).aiAudioToTask(base64Audio, mimeType, myPhone);
+      } else {
+        fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'aiAudio',
+            audioBase64: base64Audio,
+            mimeType: mimeType,
+            userPhone: myPhone
+          })
+        })
+        .then(r => r.json())
+        .then(onVoiceSuccess)
+        .catch(onVoiceErr);
+      }
+    }
+
+    function runAiCheck(textareaId, boxId, btnId, autoApplyFirst) {
+      if (!canAi) {
+        alert('Only Admin or AI-permitted users can use AI Fix!');
+        return;
+      }
+      const textEl = document.getElementById(textareaId);
+      const boxEl = document.getElementById(boxId);
+      const btnEl = document.getElementById(btnId);
+      const text = textEl.value.trim();
+
+      if (!text) {
+        alert('Please write a task description first!');
+        textEl.focus();
+        return;
+      }
+
+      btnEl.disabled = true;
+      btnEl.innerText = '✨ Checking...';
+      boxEl.style.display = 'none';
+
+      const handleSuccess = function(data) {
+        btnEl.disabled = false;
+        btnEl.innerText = '✨ AI Fix';
+        if (data && data.error) {
+          alert('AI Error: ' + data.error);
+          return;
+        }
+        const res = data.aiResult;
+        if (!res) {
+          alert('Apps Script-এ New Version Deploy করুন!');
+          return;
+        }
+        window._aiSuggestions = [res.fixed || text, res.polished || ''];
+        if (autoApplyFirst && res.fixed) {
+          textEl.value = res.fixed;
+        }
+        let html = `
+          <div class="ai-box-hdr">
+            <span>✨ AI Suggestions</span>
+            <span style="cursor:pointer; font-size:0.9rem;" onclick="document.getElementById('${boxId}').style.display='none'">✕</span>
+          </div>
+          <div class="ai-note">ℹ️ ${escapeHtml(res.mistakes)}</div>
+          <div class="ai-item" onclick="applyAiSuggestion('${textareaId}', '${boxId}', 0)">
+            <div class="ai-tag">✅ Corrected Key-Note (Click to Replace)</div>
+            <div class="ai-text">${escapeHtml(res.fixed)}</div>
+          </div>
+        `;
+        if (res.polished && res.polished.trim() && res.polished.trim() !== res.fixed.trim()) {
+          html += `
+            <div class="ai-item polished" onclick="applyAiSuggestion('${textareaId}', '${boxId}', 1)">
+              <div class="ai-tag">💼 Professional Version (Click to Replace)</div>
+              <div class="ai-text">${escapeHtml(res.polished)}</div>
+            </div>
+          `;
+        }
+        boxEl.innerHTML = html;
+        boxEl.style.display = 'block';
+      };
+
+      const handleErr = function(err) {
+        btnEl.disabled = false;
+        btnEl.innerText = '✨ AI Fix';
+        alert('AI Check failed: ' + (err.message || 'Check connection'));
+      };
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(handleSuccess).withFailureHandler(handleErr).aiFixTaskText(text, myPhone);
+      } else {
+        const qs = "action=aiFix&text=" + encodeURIComponent(text) + "&userPhone=" + encodeURIComponent(myPhone);
+        fetch(API_URL + "?" + qs)
+          .then(r => r.json())
+          .then(handleSuccess)
+          .catch(handleErr);
+      }
+    }
+
+    function applyAiSuggestion(textareaId, boxId, idx) {
+      const textEl = document.getElementById(textareaId);
+      const newVal = window._aiSuggestions[idx];
+      if (newVal) {
+        textEl.value = newVal;
+        textEl.style.borderColor = '#16a34a';
+        textEl.style.background = '#f0fdf4';
+        setTimeout(() => {
+          textEl.style.borderColor = '';
+          textEl.style.background = '';
+        }, 1200);
+      }
+      document.getElementById(boxId).style.display = 'none';
     }
 
     function fetchData() {
@@ -681,6 +993,7 @@
       isEditor = false;
       isAdmin = false;
       canShare = false;
+      canAi = false;
       shareStatus = 'No';
       const pendingBox = document.getElementById('pending-box');
       const blockedBox = document.getElementById('blocked-box');
@@ -694,6 +1007,7 @@
           isEditor = true;
           isAdmin = true;
           canShare = true;
+          canAi = true;
           shareStatus = 'Approved';
           document.getElementById('user-info-text').innerText = "👑 Admin • Arif";
           roleBadge.innerText = "Admin";
@@ -708,12 +1022,17 @@
             if (found.status === 'Approved') {
               canView = true;
               isEditor = true;
-              document.getElementById('user-info-text').innerText = "👤 " + myName + (canShare ? " • Share ON" : "");
+              canAi = (found.ai === 'Approved');
+              let tags = [];
+              if (canShare) tags.push("Share ON");
+              if (canAi) tags.push("AI ON");
+              document.getElementById('user-info-text').innerText = "👤 " + myName + (tags.length ? " • " + tags.join(" • ") : "");
               roleBadge.innerText = "Editor";
               roleBadge.className = "role-badge badge-editor";
             } else if (found.status === 'Viewer') {
               canView = true;
               isEditor = false;
+              canAi = false;
               document.getElementById('user-info-text').innerText = "👁️ " + myName + (canShare ? " • Share ON" : "");
               roleBadge.innerText = "View Only";
               roleBadge.className = "role-badge badge-viewer";
@@ -727,6 +1046,10 @@
       }
 
       document.getElementById('add-fab').style.display = isEditor ? 'flex' : 'none';
+      document.getElementById('btn-ai-add').style.display = canAi ? 'inline-flex' : 'none';
+      document.getElementById('btn-ai-edit').style.display = canAi ? 'inline-flex' : 'none';
+      document.getElementById('btn-voice-add').style.display = isAdmin ? 'inline-flex' : 'none';
+      document.getElementById('btn-voice-edit').style.display = isAdmin ? 'inline-flex' : 'none';
 
       if (canView) {
         document.getElementById('lock-screen').style.display = 'none';
@@ -1082,20 +1405,34 @@
         if (uShare === 'Approved') {
           shareHtml = `
             <span style="font-size:0.72rem; font-weight:700; color:#15803d;">📤 Share: Allowed</span>
-            <button class="btn-share-adm btn-share-revoke" onclick="adminChangeShare('${u.phone}', 'No')">🔒 Revoke Share</button>
+            <button class="btn-perm-adm btn-perm-revoke" onclick="adminChangeShare('${u.phone}', 'No')">🔒 Revoke Share</button>
           `;
         } else if (uShare === 'Pending') {
           shareHtml = `
             <span style="font-size:0.72rem; font-weight:700; color:#b45309;">⏳ Share Requested!</span>
             <div style="display:flex; gap:5px;">
-              <button class="btn-share-adm btn-share-allow" onclick="adminChangeShare('${u.phone}', 'Approved')">✅ Approve Share</button>
-              <button class="btn-share-adm btn-share-revoke" onclick="adminChangeShare('${u.phone}', 'No')">✖</button>
+              <button class="btn-perm-adm btn-share-allow" onclick="adminChangeShare('${u.phone}', 'Approved')">✅ Approve Share</button>
+              <button class="btn-perm-adm btn-perm-revoke" onclick="adminChangeShare('${u.phone}', 'No')">✖</button>
             </div>
           `;
         } else {
           shareHtml = `
             <span style="font-size:0.72rem; font-weight:600; color:#64748b;">🔒 Share: Locked</span>
-            <button class="btn-share-adm btn-share-allow" onclick="adminChangeShare('${u.phone}', 'Approved')">📤 Allow Share</button>
+            <button class="btn-perm-adm btn-share-allow" onclick="adminChangeShare('${u.phone}', 'Approved')">📤 Allow Share</button>
+          `;
+        }
+
+        const uAi = u.ai || 'No';
+        let aiHtml = '';
+        if (uAi === 'Approved') {
+          aiHtml = `
+            <span style="font-size:0.72rem; font-weight:700; color:#5b21b6;">✨ AI Fix: Allowed</span>
+            <button class="btn-perm-adm btn-perm-revoke" onclick="adminChangeAi('${u.phone}', 'No')">🔒 Revoke AI</button>
+          `;
+        } else {
+          aiHtml = `
+            <span style="font-size:0.72rem; font-weight:600; color:#64748b;">🔒 AI Fix: Off</span>
+            <button class="btn-perm-adm btn-ai-allow" onclick="adminChangeAi('${u.phone}', 'Approved')">✨ Allow AI</button>
           `;
         }
 
@@ -1121,7 +1458,8 @@
                 ${isBlock ? '✔ Blocked' : '🚫 Block'}
               </button>
             </div>
-            <div class="share-admin-strip">${shareHtml}</div>
+            <div class="perm-strip">${shareHtml}</div>
+            ${isEdit ? `<div class="perm-strip">${aiHtml}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -1151,11 +1489,24 @@
       }
     }
 
-    // Full Task Edit Modal Functions (Admin Only)
+    function adminChangeAi(targetEmail, aiStat) {
+      const pin = document.getElementById('admin-pin-input').value.trim() || myPhone;
+      if (pin !== ADMIN_SECRET) { alert('Please enter valid Admin PIN first!'); return; }
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        showLoader(true);
+        google.script.run.withSuccessHandler(onDataLoaded).withFailureHandler(onError).adminUpdateAi(pin, targetEmail, aiStat);
+      } else {
+        callApi({ action: 'adminUpdateAi', adminPin: pin, targetPhone: targetEmail, aiStatus: aiStat }, onDataLoaded);
+      }
+    }
+
     function openEditTaskModal(rowIndex) {
       if (!isAdmin) return;
+      stopAllVoiceRecording();
       const t = allTasks.find(x => x.rowIndex === rowIndex);
       if (!t) return;
+      document.getElementById('ai-box-edit').style.display = 'none';
       document.getElementById('edit-task-row').value = rowIndex;
       document.getElementById('edit-task-desc').value = t.desc || '';
       document.getElementById('edit-task-unit').value = t.unit || '';
@@ -1165,7 +1516,10 @@
       document.getElementById('edit-task-comments').value = t.comments || '';
       document.getElementById('edit-task-modal').style.display = 'flex';
     }
-    function closeEditTaskModal() { document.getElementById('edit-task-modal').style.display = 'none'; }
+    function closeEditTaskModal() {
+      stopAllVoiceRecording();
+      document.getElementById('edit-task-modal').style.display = 'none';
+    }
 
     function submitEditTask(e) {
       e.preventDefault();
@@ -1303,8 +1657,15 @@
       }
     }
 
-    function openModal() { document.getElementById('task-modal').style.display = 'flex'; }
-    function closeModal() { document.getElementById('task-modal').style.display = 'none'; }
+    function openModal() {
+      stopAllVoiceRecording();
+      document.getElementById('ai-box-add').style.display = 'none';
+      document.getElementById('task-modal').style.display = 'flex';
+    }
+    function closeModal() {
+      stopAllVoiceRecording();
+      document.getElementById('task-modal').style.display = 'none';
+    }
 
     function submitNewTask(e) {
       e.preventDefault();
